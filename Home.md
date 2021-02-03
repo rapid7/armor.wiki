@@ -4,7 +4,15 @@ Welcome to the armor wiki!
 
 Armor is a entity based columnar storage format. Its column based similar to another popular format (Parquet) but is focused on building the column based tables in a fashion that is easy for developers to deploy. We achieve this by taking a entity based approach. So rather than strictly insert/delete/update rows, we update entities. The entities can be a one to one or one to many its up to the user to decide. Naitvely the format tracks entities. This allow for quicker updates and deletes. See further documentation for details.
 
-# Armor Advantages/Disadvantages
+# How is Armor broken down
+
+There are three main parts this repo which are the format implementation, writing, and reading. At its core Armor is just file format it does NOT define HOW you write or build an armor file. It also does NOT define HOW you read the files. It use up to the implementor to decide how to best read and write Armor files.
+
+However, the library does provide a set of patterns and classes to read and write Armor files. On the read side we primarily deal with 2 ways to read armor files which is locally via a set of APIs or a specialized reader that is optimized for PrestoDB to try and use a zero-copy approach as much as possible. 
+
+Writing Armor files can also be customized to suit whatever use-case, but out of the box we provide ways to write Armor files either to local disk or Amazon S3. There various ways you can write that may be more optimal, but as of today, we are primarily focused on writing to S3 in the most consistent, transcational, and efficient way possible.
+
+# Armor Format Advantages/Disadvantages
 
 The Armor format has its advantages and disadvantages when it comes to other formats, below is a general list between the pros/cons.
 
