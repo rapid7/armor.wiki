@@ -14,12 +14,26 @@ Before diving into the specification, I'd first like to highlight specific refer
 
 A column file is composed of 3 to 5 parts. They are 
 
-The first 3 parts of a column file is are merely reserved areas left up to the implementation to define. These are the 
+The first 3 parts of a column file is are merely reserved areas left up to the implementation to define. NOTE: Dictionaries are only necessary when variable length strings are used either identification of an entity or values for an entity. If the column is has no strings, then the lengths of the dictionary should be zero.
 
+* Metadata
+* Entity Dictionary
+* Value Dictionary
 
+The next 2 parts of the column file are reserved and specify how the data should be layerd out. They are
 
+* Entity index
+* RowGroup
 
 ![ColumnFile format](https://github.com/rapid7/armor/blob/master/ColumnFile.png)
+
+# Metadaa
+
+This section of Armor is reserved for storing all the metadata about the column file. The format is up to the implementation, but we may in the near future arrange for it to be JSON based. Ideal values for the metadata be like cardinality, column type, last updated, number of rows etc. In fact some readers and writers may depend on the metadata in order to read and write the column efficiently.
+
+# Dictionary (Entity and Value)
+
+Armor doesn't allow for variable length values to be stored non-encoded. This is to optimize storage space for repetitive values. Currently there is no official format for that the dictionary must be in, but it could be json, bidirectional, etc.   
 
 # EntityRecord Index
 
