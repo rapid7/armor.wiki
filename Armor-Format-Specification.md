@@ -10,4 +10,8 @@ Before diving into the specification, I'd first like to highlight specific refer
 * RowGroup - The section of armor that stores values for the columns. Think of it as all your row data resides here.
 * Roaring Bitmap - A technology used help keep track of null values using a type of compressed bitmap.
 
+# ColumnFile
+
+A file file is composed of 3 to 5 parts.
+
 
