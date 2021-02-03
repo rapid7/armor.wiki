@@ -21,3 +21,35 @@ Quickly read some column file locally on disk
     System.out.println("Took " + Duration.between(mark, Instant.now()) + " to load fast armor shard");
   }
 ```
+
+Read some files on disk and print out the summaries
+```
+public static void main(String[] args) throws IOException {
+    Path p1 = Paths.get(args[0]);
+    Path p2 = Paths.get(args[1]);
+    ColumnWriter writer = new ColumnWriter(new DataInputStream(Files.newInputStream(p1, StandardOpenOption.READ)),
+        new ColumnShardId(new ShardId(1, "myorg", "table"), new ColumnName("dd", "I")));
+    Map<Integer, EntityRecord> baseLineRecords = writer.getEntites();
+    List<EntityRecordSummary> baselineSummaries = writer.getEntityRecordSummaries();
+
+    ColumnWriter writer1 = new ColumnWriter(new DataInputStream(Files.newInputStream(p2, StandardOpenOption.READ)),
+        new ColumnShardId(new ShardId(1, "myorg", "table"), new ColumnName("dd", "S")));
+    List<EntityRecordSummary> testSummaries = writer1.getEntityRecordSummaries();
+    for (int i = 0; i < baselineSummaries.size(); i++) {
+      System.out.println(baselineSummaries.get(i).getId() + " vs " + testSummaries.get(i).getId());
+      System.out.println(baselineSummaries.get(i).getNumRows() + " vs " + testSummaries.get(i).getNumRows());
+
+      if (!baselineSummaries.get(i).getId().equals(testSummaries.get(i).getId())) {
+        System.out.println("Difference here in order maybe expected at " + i + baselineSummaries.get(i) + " " + testSummaries.get(i));
+      }
+    }
+    List<EntityRecord> records = EntityRecord.sortRecordsByOffset(baseLineRecords.values());
+    for (EntityRecord er : records) {
+      System.out.println("Sorted baseline " + er.getEntityId() + "_" + er.getRowGroupOffset() + "_" + er.getValueLength() + "_" + er.totalLength());
+    }
+  }
+```
+
+
+```
+```
