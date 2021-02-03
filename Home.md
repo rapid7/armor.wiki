@@ -12,9 +12,11 @@ The Armor format has its advantages and disadvantages when it comes to other for
  * The format lends itself to faster writes compared to its peers due to the index each column stores.
  * Deletes are faster as well, since all delete are soft deleted.
  * Each column is within a shard and table is independent of each, this leads to higher concurrency and allows avoids unnecessary column downloads if the data must be accessed over the network.
- * It is simple the format has little influence from other frameworks, protocols, or libraries. Put simply its just a binary file except we also provide readers, writers and presto connectors.
+ * It is simple the format has little influence from other frameworks, protocols, or libraries. Put simply its just a binary file except we also provide readers, writers and presto connectors
+ * Enough information is stored at the entity level such that writers can decide whether to ignore a request, overwrite etc.
 
 ## Format Disadvantages
- * Because its entity based and sharded, you will never mathematically get perfect evenly shards. So there is a potential depending on your data patters where you have very unbalanced shards.
- * Armor is primarily an append only format. Thus as you write more and more you create more and more dead space or fragmentation.  Periodically writers must defrag the column at some configured level. This can be done automatically.
+ * Because its entity based, you will never mathematically get perfect evenly shards. So mostly you'll have uneven sharding the question depends on your data pattern and how extreme it may be.
+ * Armor is primarily an append only format. Thus as you write more and more you create more and more dead space or fragmentation.  Periodically writers must defrag the column at some configured level. This can be done automatically. NOTE the format doesn't require there be dead space, its up to the write implementation whether they have no dead space at a cost of write slowness.
+ * Partial updates at a grain smaller than that entity is not allowed
 
