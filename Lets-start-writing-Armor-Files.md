@@ -78,7 +78,7 @@ At this point the changes are commited and is stored on the underlying store. Ho
 
 Notice there is no need to define table or coordinate with some meta-store. The Armor libraries via convention can discover what tenants are out there, the columns for the table etc. Everything should be dynamic in terms of schema creation, discovery and inspection. Please note, saving doesn't free up resources created during t
 
-**NOTE: The libraries or format do not prevent against common concurrent write issues. It is the responsibility of the writer to ensure one process is writing to at the smallest grain of a shard. You can lock on something coarser like table or even tenant but this should be up tot the write implementation to decide**
+**NOTE: The libraries or format do not prevent against common concurrent write issues. It is the responsibility of the writer to ensure one process is writing to at the smallest grain of a shard. You can lock on something coarser like table or even tenant but this should be up to the write implementation to decide**
 
 
 
