@@ -67,8 +67,6 @@ If nulls are allowed on the column then this set of value describes how many byt
 
 This section only practically only applies for String types but for numeric types it should be equal to the value length for the sake of consistency. Decoded Byte length is the true length of entity after encoding. For example it is expected that all strings values should be encoded. Thus what is stored in the row group offset shouldn't be an array of strings in byte format but rather an array of integers.
 
-
-
 ![Entity Record Index](https://github.com/rapid7/armor/blob/master/EntityRecordIndex.png)
 
 ## RowGroup 
@@ -76,4 +74,8 @@ This section only practically only applies for String types but for numeric type
 RowGroup section of Armor contains all the actual values for the column as well as possible null values. Basically its a set of values grouped by entity. Each section with the rowgroup belongs to one entity as defined by the EnityRecord's offset, value and null length. It is one contiguous section for an entity and isn't spread out over the rowgroup or in another column file. 
 
 ![Row Group](https://github.com/rapid7/armor/blob/master/RowGroup.png)
+
+### Null values
+
+Armor defines that null value information for an entity must be stored after the value length section for an entity in a rowgroup. It doesn't' define how nulls should be stored but just states that nulls must follow the value portion. It also must be recorded how long the null section is in the entity index. A recommended approach for storing null values is to use bitmaps. If there are many null values that must be recorded you may want to look into compressed bitmaps like Roaring. Null references within a entity should be relative to its value section counter part, not relative to table overall.
 
