@@ -1,7 +1,7 @@
 
 # Scratch pad code
 
-Below are some scratch pad code that interacts with the various column files locally. NOTE: This is just scratch pad code, can be used to quickly load and step through the code locally on an IDE.
+Below are some scratch pad code that interacts with the various column files locally. **NOTE: This is just scratch pad code, can be used to quickly load and step through the code locally on an IDE.**
 
 
 ## Read a column shard locally
@@ -28,7 +28,8 @@ Below are some scratch pad code that interacts with the various column files loc
   }
 ```
 
-# Read some files on disk and print out the summaries
+## Read some files on disk and print out the summaries
+
 ```
 public static void main(String[] args) throws IOException {
     Path p1 = Paths.get(args[0]);
