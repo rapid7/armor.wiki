@@ -12,8 +12,9 @@ Before diving into the specification, I'd first like to highlight specific refer
 
 # ColumnFile
 
-A file file is composed of 3 to 5 parts.
+A column file is composed of 3 to 5 parts. They are 
 
+The first 3 parts of a column file is are merely reserved areas left up to the implementation to define. These are the 
 
 
 
