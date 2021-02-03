@@ -57,7 +57,7 @@ public static void main(String[] args) throws IOException {
   }
 ```
 
-## Read a asset software CSV file
+## Read a asset software CSV file to a String based table.
 
 ```
 public class SpecialDriverWrite {
