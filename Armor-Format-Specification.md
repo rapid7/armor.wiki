@@ -55,3 +55,10 @@ This section only practically only applies for String types but for numeric type
 
 
 ![Entity Record Index](https://github.com/rapid7/armor/blob/master/EntityRecordIndex.png)
+
+## RowGroup 
+
+RowGroup section of Armor contains all the actual values for the column as well as possible null values. Basically its a set of values grouped by entity. Each section with the rowgroup belongs to one entity as defined by the EnityRecord's offset, value and null length. It is one contiguous section for an entity and isn't spread out over the rowgroup or in another column file. 
+
+
+
