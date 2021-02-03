@@ -23,7 +23,7 @@ The files have to reside somewhere and out of the box we support two stores whic
 FileWriteStore fws = new FileWriteStore(Path path, shardStrategy) {
 ```
 
-4. Create an armor instance and start your transaction
+## 4. Create an armor instance and start your transaction
 
 No you need to create a writer passing in the store you created earlier. You'll noticed some options, for now passing 16 for thread count and true for compression. After you created it, start the table update process by create a transaction. What is returned is a transaction id which you will need to update and finally commit.
 
@@ -33,7 +33,7 @@ ArmorWriter aw = ArmorWriter("myWriter", fws, 16, true, null, null) {
 String xact = aw.startTransaction();
 ```
 
-5. Convert your business object into Armor Entity objects
+## 5. Convert your business object into Armor Entity objects
 
 Now convert all your business object to Entity objects. You can think of this as converting your java pojos into rows where each Entity object has the columns it wants to right to and the values. Entity objects require an ID which can be String, Long, or Integer. It should be unique, remember if other write requests use the same entity id, then the last write request overwrite the previous ones with the same id unless versioning is enabled. If versioning is enabled then the writer will only write if the the last requests version is higher than what is stored. Version values must be numeric and follow highest value will write strategy. If you don't want versioning then simple use the same default value. Below is a possible for-loop converting and storing the entity objects.
 
@@ -54,7 +54,7 @@ for (MyBusinessObject mbo : mybusinessObjects) {
 }
 ```
 
-6. Invoke the write command
+## 6. Invoke the write command
 
 With an ArmorWriter ready and transaction started, you can now just pass the Entity objects to write. Each write request requires additional params like tenant. This helps the underlying store save the data in a multi-tenant fashion. You also must pick the table to write to. 
 
@@ -62,17 +62,17 @@ With an ArmorWriter ready and transaction started, you can now just pass the Ent
 aw.write(xact, tenant, "target_tablename", entitiesToWrite);
 ```
 
-6a. Want to write more repeat step 5 and 6
+### 6a. Want to write more repeat step 5 and 6
 
 Sometimes you may have a lot to write to but can't write in one big chunk. You can break it up smaller batches before you commit your changes for the table to take affect.
 
-7. All Done now just save.
+## 7. All Done now just save.
 
 ```
 aw.save(xact, tenant, "target_tablename");
 ```
 
-7a. Repeat steps 5-7 if so desired
+### 7a. Repeat steps 5-7 if so desired
 
 At this point the changes are commited and is stored on the underlying store. However, it doesn't mean you have to start over if fact you can keep going until you are done. Once you are truly done and want to free underlying resources simple close the ArmorWriter.
 
