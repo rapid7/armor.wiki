@@ -72,8 +72,13 @@ Sometimes you may have a lot to write to but can't write in one big chunk. You c
 aw.save(xact, tenant, "target_tablename");
 ```
 
-When you are done writing to the table just save that is it. Notice there is no need to define table or coordinate with some meta-store. The Armor libraries via convention can discover what tenants are out there, the columns for the table etc. Everything should be dynamic in terms of schema creation, discovery and inspection.
+7a. Repeat steps 5-7 if so desired
 
+At this point the changes are commited and is stored on the underlying store. However, it doesn't mean you have to start over if fact you can keep going until you are done. Once you are truly done and want to free underlying resources simple close the ArmorWriter.
+
+Notice there is no need to define table or coordinate with some meta-store. The Armor libraries via convention can discover what tenants are out there, the columns for the table etc. Everything should be dynamic in terms of schema creation, discovery and inspection. Please note, saving doesn't free up resources created during t
+
+**NOTE: The libraries or format do not prevent against common concurrent write issues. It is the responsibility of the writer to ensure one process is writing to at the smallest grain of a shard. You can lock on something coarser like table or even tenant but this should be up tot the write implementation to decide**
 
 
 
