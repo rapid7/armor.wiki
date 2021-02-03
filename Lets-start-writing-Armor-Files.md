@@ -10,6 +10,11 @@ The first step to do is determine how shards you want your table to have. Shards
 
 We allow shard determination to be customized, but the default or provided shard strategy is use mod approach against the entity id. If the ID of the entity is a string the default shard strategy objects will hash mod and then use the remainder for as the chosen shard.
 
+```
+ShardStrategy shardStrategy = new ModShardStrategy(16)
+
+```
+
 3. Pick a store
 
 The files have to reside somewhere and out of the box we support two stores which are filesystem and s3. For this example we will pick filesystem. Both filesystem and s3 require a location and both keep are multi-tenant capable. 
