@@ -17,4 +17,13 @@ The files have to reside somewhere and out of the box we support two stores whic
 
 4. Convert your business object into Armor Entity objects
 
+Now convert all your business object to Entity objects. You can think of this is converting you java pojos into rows where each Entity object has the columns it wants to right to and the values. Entity objects require an ID which can be String, Long, or Integer. It should be unique, remember if other write requests use the same entity id, then the last write request overwrite the previous ones with the same id unless versioning is enabled. If versioning is enabled 
+
+5. Create an armor instance and start your transaction
+
+No you need to create a writer passing in the store you created earlier. After you created it, start the table update process by create a transaction. What is returned is a transaction id which you will need to update and finally commit.
+
+6. Invoke the write command
+
+
 
