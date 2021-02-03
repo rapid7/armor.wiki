@@ -14,4 +14,12 @@ Before diving into the specification, I'd first like to highlight specific refer
 
 A file file is composed of 3 to 5 parts.
 
+
+
+
+
 ![ColumnFile format](https://github.com/rapid7/armor/blob/master/ColumnFile.png)
+
+# EntityRecord Index
+
+![Entity Record Index](https://github.com/rapid7/armor/blob/master/EntityRecordIndex.png)
