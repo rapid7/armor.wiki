@@ -27,7 +27,8 @@ The next 2 parts of the column file are reserved and specify how the data should
 
 ![ColumnFile format](https://github.com/rapid7/armor/blob/master/ColumnFile.png)
 
-##
+## Compressed/Uncompressed Lengths
+
 Each section of the armor file is preceded by lengths describing compressed and uncompressed length. Both lengths are allocated to use 4 bytes each. If the section is not compressed then that value should be zero.
 
 # Header
