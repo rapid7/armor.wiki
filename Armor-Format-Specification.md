@@ -67,6 +67,10 @@ If nulls are allowed on the column then this set of value describes how many byt
 
 This section only practically only applies for String types but for numeric types it should be equal to the value length for the sake of consistency. Decoded Byte length is the true length of entity after encoding. For example it is expected that all strings values should be encoded. Thus what is stored in the row group offset shouldn't be an array of strings in byte format but rather an array of integers.
 
+8. Instance id
+
+The instance id is extra information you may want to use to correlate and write event to an entity. It can be zeroed if you so choose. Using this can help you better correlate an event to a particular entity's write request. This maybe useful for debugging issues or understanding what factors lead to a certain state in the table. We reserved 36 bytes to support UUID types.
+
 ![Entity Record Index](https://github.com/rapid7/armor/blob/master/EntityRecordIndex.png)
 
 ## RowGroup 
