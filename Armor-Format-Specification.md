@@ -33,7 +33,7 @@ Each section of the armor file is preceded by lengths describing compressed and 
 
 # Header
 
-Every column file must start with a Magic header value. The header value is 
+Every column file must start with a 2 byte Magic header value. The header value is 
 
 ```
 0xA1EE
