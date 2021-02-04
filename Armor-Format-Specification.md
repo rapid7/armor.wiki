@@ -27,7 +27,15 @@ The next 2 parts of the column file are reserved and specify how the data should
 
 ![ColumnFile format](https://github.com/rapid7/armor/blob/master/ColumnFile.png)
 
-# Metadaa
+# Header
+
+Every column file must start with a Magic header value. The header value is 
+
+```
+0xA1EE
+```
+
+# Metadata
 
 This section of Armor is reserved for storing all the metadata about the column file. The format is up to the implementation, but we may in the near future arrange for it to be JSON based. Ideal values for the metadata be like cardinality, column type, last updated, number of rows etc. In fact some readers and writers may depend on the metadata in order to read and write the column efficiently.
 
