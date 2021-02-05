@@ -19,7 +19,7 @@ Once you establish your ReadStore, you can now use 2 of the Readers we ship with
 
 Using readers in general has its advantages vs. directly loading a file. The APIs are simpler and some of the APIs makes it easy to explore the data for every shard vs. focused on a single shard and column file.
 
-## FastArmorReader
+### FastArmorReader
 
 The FastArmorReader is designed and optimized for use with PrestoDB. The APIs require more of understanding of how Presto would want the data. If you want to see working see below for an example
 
@@ -28,6 +28,46 @@ The FastArmorReader is designed and optimized for use with PrestoDB. The APIs re
      FastArmorReader fastArmorReader = new FastArmorReader(fileReadStore);
      FastArmorBlockReader blockReader = fastArmorReader.getColumn(tenant, "mytablename", "columnname", shardNum);
      FastArmorBlock block = blockReader.getStringBlock(numRows);
-     block.getSlice();  // Get a vrialbe
+     block.getSlice();  // Get a slice variable
+     block.getOffset(); // Get offsets within the slice
+     block.getValuesIsNull(); // Which areas are null values
+```
+
+You'll notice usage of the Slice library. This is presto specific and slice api isn't as straightforward since you must consider the boolean null array and the offsets. However for a quick way to understand how it should look like you can check it out here
+
+[https://github.com/prestodb/presto/blob/6ff3052e9df1a04613157746e7e779fd54c0c2a1/presto-main/src/test/java/com/facebook/presto/block/TestVariableWidthBlock.java#L121](Usage of slice api to understand)
+
+The other apis for numeric follow the same pattern but do not have the ideas about slicing.
+
+## SlowArmorReader
+
+The SlowArmorReader is another designed as an alternative to view armor data without using Presto or interacting a highly specialized API. This reader uses the [https://github.com/jtablesaw/tablesaw](TableSaw) library to provide easy to use abstractions over the data. You can use this Reader to write code to explore the data locally. Below is a snippet.
 
 ```
+     FileReadStore fileReadStore = new FileReadStore(directory);
+     SlowArmorReader slowArmorReader = new SlowArmorReader(fileReadStore);
+     // Get a column at the scope of a shard
+     Column<?> column1 = slowArmorReader.getColumn(tenant, table, columnName, shardNum);
+     // Get a column at the scope of a shard with a limit 
+     Column<?> column2 = slowArmorReader.getColumn(tenant, table, columnName, limit, shardNum);
+     // Get the entire column across all shards
+     Column<?> column3 = slowArmorReader.getColumn(tenant, table, columnName);
+     // Get find the entity and return the results in tablular format across all shards and columns.
+     Table entityResults = getEntity(String tenant, String table, Object entity) {
+```
+
+We will be adding more and more API abstractions in the near future.
+
+### Using the ArmorShardColumn classes
+
+
+## Directly reading the ColumnFile
+
+
+## Using the ColumnWriter to read
+
+## Using the driver tools
+
+
+
+
