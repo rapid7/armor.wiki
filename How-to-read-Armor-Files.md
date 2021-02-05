@@ -79,12 +79,6 @@ facs.getMetadata() // Get the column's metadata
 
 
 
-#### FastArmorShardColumn
-
-#### SlowArmorShardColumn
-
-
-
 
 ## Directly reading the ColumnFile
 
