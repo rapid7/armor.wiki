@@ -93,5 +93,5 @@ RowGroup section of Armor contains all the actual values for the column as well 
 
 ### Null values
 
-Armor defines that null value information for an entity must be stored after the value length section for an entity in a rowgroup. It doesn't' define how nulls should be stored but just states that nulls must follow the value portion. It also must be recorded how long the null section is in the entity index. A recommended approach for storing null values is to use bitmaps. If there are many null values that must be recorded you may want to look into compressed bitmaps like Roaring. Null references within a entity should be relative to its value section counter part, not relative to table overall.
+Armor defines that null value information for an entity must be stored after the value length section for an entity in a rowgroup. It doesn't' define how nulls should be stored but just states that nulls must follow the value portion. It also must be recorded how long the null section is in the entity index. A recommended approach for storing null values is to use bitmaps. If there are many null values that must be recorded you may want to look into compressed bitmaps like [Roaring Bitmp](https://roaringbitmap.org/). Null references within a entity should be relative to its value section counter part, not relative to table overall.
 
