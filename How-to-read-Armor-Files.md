@@ -35,7 +35,7 @@ The FastArmorReader is designed and optimized for use with PrestoDB. The APIs re
 
 You'll notice usage of the Slice library. This is presto specific and slice api isn't as straightforward since you must consider the boolean null array and the offsets. However for a quick way to understand how it should look like you can check it out here
 
-[https://github.com/prestodb/presto/blob/6ff3052e9df1a04613157746e7e779fd54c0c2a1/presto-main/src/test/java/com/facebook/presto/block/TestVariableWidthBlock.java#L121](Usage of slice api to understand)
+[Example of slice to understand](https://github.com/prestodb/presto/blob/6ff3052e9df1a04613157746e7e779fd54c0c2a1/presto-main/src/test/java/com/facebook/presto/block/TestVariableWidthBlock.java#L121)
 
 The other apis for numeric follow the same pattern but do not have the ideas about slicing.
 
