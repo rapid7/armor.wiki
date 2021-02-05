@@ -77,10 +77,31 @@ facs.getMetadata() // Get the column's metadata
 ...
 ```
 
-
-
-
 ## Directly reading the ColumnFile
+
+You can also directly read the file and handle section of the Armor file you wish to use. This just requires a DataInputStream into the file. The semantics might change later on but for now it looks like this
+
+```
+   ColumnFileReader cfr = new ColumnFileReader();
+    cfr.read(inputStream, (section, is, compressed, uncompressed) -> { // inputream should be DataInputStream
+      try {
+        if (section == ArmorSection.ENTITY_DICTIONARY) {
+          return readEntityDictionary(is, compressed, uncompressed);
+        } else if (section == ArmorSection.VALUE_DICTIONARY) {
+          return readValueDictionary(is, compressed, uncompressed, cfr.getColumnMetadata());
+        } else if (section == ArmorSection.ENTITY_INDEX) {
+          return readEntityIndex(is, compressed, uncompressed);
+        } else if (section == ArmorSection.ROWGROUP) {
+          return readRowGroup(is, compressed, uncompressed, cfr.getColumnMetadata());
+        } else
+          return 0;
+      } catch (IOException ioe) {
+        LOGGER.error("Detected an error in reading section {}", section, ioe);
+        throw new RuntimeException(ioe);
+      }
+    });
+    metadata = cfr.getColumnMetadata();
+```
 
 
 ## Using the ColumnWriter to read
