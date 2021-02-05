@@ -35,13 +35,13 @@ The FastArmorReader is designed and optimized for use with PrestoDB. The APIs re
 
 You'll notice usage of the Slice library. This is presto specific and slice api isn't as straightforward since you must consider the boolean null array and the offsets. However for a quick way to understand how it should look like you can check it out here
 
-[Example of slice to understand](https://github.com/prestodb/presto/blob/6ff3052e9df1a04613157746e7e779fd54c0c2a1/presto-main/src/test/java/com/facebook/presto/block/TestVariableWidthBlock.java#L121)
+[Example code of slice to understand easily](https://github.com/prestodb/presto/blob/6ff3052e9df1a04613157746e7e779fd54c0c2a1/presto-main/src/test/java/com/facebook/presto/block/TestVariableWidthBlock.java#L121)
 
 The other apis for numeric follow the same pattern but do not have the ideas about slicing.
 
-## SlowArmorReader
+### SlowArmorReader
 
-The SlowArmorReader is another designed as an alternative to view armor data without using Presto or interacting a highly specialized API. This reader uses the [https://github.com/jtablesaw/tablesaw](TableSaw) library to provide easy to use abstractions over the data. You can use this Reader to write code to explore the data locally. Below is a snippet.
+The SlowArmorReader is another designed as an alternative to view armor data without using Presto or interacting a highly specialized API. This reader uses the [TableSaw](https://github.com/jtablesaw/tablesaw) library to provide easy to use abstractions over the data. You can use this Reader to write code to explore the data locally. Below is a snippet.
 
 ```
      FileReadStore fileReadStore = new FileReadStore(directory);
@@ -59,6 +59,14 @@ The SlowArmorReader is another designed as an alternative to view armor data wit
 We will be adding more and more API abstractions in the near future.
 
 ### Using the ArmorShardColumn classes
+
+The reader classes just mentioned are abstractions that actually use another construct. The advantages of the readers is that is aware of other shards. However, if you are focused on just 1 shard then you can use another class that exposes more APIs and insight into the data. These types of classes are call ArmorShardColumns and like the readers they have two concrete implementations Fast vs. Slow
+
+#### FastArmorShardColumn
+
+#### SlowArmorShardColumn
+
+
 
 
 ## Directly reading the ColumnFile
