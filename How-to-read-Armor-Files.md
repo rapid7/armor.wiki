@@ -60,7 +60,24 @@ We will be adding more and more API abstractions in the near future.
 
 ### Using the ArmorShardColumn classes
 
-The reader classes just mentioned are abstractions that actually use another construct. The advantages of the readers is that is aware of other shards. However, if you are focused on just 1 shard then you can use another class that exposes more APIs and insight into the data. These types of classes are call ArmorShardColumns and like the readers they have two concrete implementations Fast vs. Slow
+The reader classes just mentioned are abstractions that actually use another construct. The advantages of the readers is that is aware of other shards. However, if you are focused on just 1 shard then you can use another class that exposes more APIs and insight into the data. These types of classes are call ArmorShardColumns and like the readers they have two concrete implementations Fast vs. Slow. The semantics of constructing is slightly different but both depend on Readstore
+
+```
+// Build create a SlowArmorColumnShard
+SlowArmorColumnShard sacs = readStore.getSlowArmorShard(shardId, columnName);
+sacs.getEntitiesInt() // Get the corresponding entity id column for the column, essentially the primary key portion if the ids are int types
+sacs.getColumn() // Get the column values
+...
+...
+FastArmorColumnShard facs = readStore.getFastArmorShard(shardId, columnName);
+facs.getValuesForRecord(entityId) // The value for the entity (only integers can be used, entity dictionary isn't loaded)
+facs.getFastArmorColumnReader() // Build a fast column reader at the column level
+facs.getMetadata() // Get the column's metadata
+...
+...
+```
+
+
 
 #### FastArmorShardColumn
 
