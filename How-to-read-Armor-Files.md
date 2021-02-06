@@ -106,6 +106,11 @@ You can also directly read the file and handle section of the Armor file you wis
 
 ## Using the ColumnWriter to read
 
+Another way to read armor files is to use the ColumnWriter. This class is the main class that handles updates to new or pre-existing armor files. Unlike Readers though, the writer only loads a portion of the column file in memory which is the entity index, dictionaries and metadata. The RowGroup as well as the entity index are stored locally on a system's disk before pushing out when a save is committed.
+
+You can easily load a ColumnWriter with an pre-existing armor file. The best way to do this is via the WriteStore implementation. Similar to the read the just establish a write store and then call the load
+
+
 ## Using the driver tools
 
 
