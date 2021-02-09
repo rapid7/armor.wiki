@@ -113,6 +113,6 @@ You can easily load a ColumnWriter with an pre-existing armor file. The best way
 
 ## Using the driver tools
 
-
+The repository also comes provides a modules that packages a set of drivers your can run as an executable JAR. Each of these drivers can do a couple of things for splitting data, reading data or extracting data from the armor. You may find this to be useful if you are analyzing the contents of the armor file. Below is a listing of the files.
 
 
