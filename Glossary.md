@@ -1,9 +1,11 @@
-* ArmorWriter
+Below is a glossary of common terms used to describe Armor both in code and design. Use this as a reference.
+
+* ArmorWriter - The class to use for writer Armor files.
 * BaseArmorReader
 * BaseArmorShardColumn
-* Column
-* ColumnId
-* ColumnFile
+* Column - Column within a table but there also exists a class called Column that is used to help build up an entity object.
+* ColumnId - Identification of a column, it includes the name and data type.
+* ColumnFile - 
 * ColumnFileReader
 * ColumnFileSection
 * ColumnFileWriter
