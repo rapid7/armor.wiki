@@ -26,7 +26,7 @@ The next 2 parts of the columnfile are reserved and specify how the data should 
 * Entity index
 * RowGroup
 
-![ColumnFile format](https://github.com/rapid7/armor/blob/master/ColumnFile.png)
+![ColumnFile format](https://github.com/rapid7/armor/blob/master/ColumnFile1.png)
 
 ## Compressed/Uncompressed Lengths
 
