@@ -1,6 +1,6 @@
 # Terminology
 
-Before diving into the specification, I'd first like to highlight specific referenced terms in the specification. Please refer to this list and its definition as we go into the specification.
+Before diving into the specification, I'd first like to highlight specific referenced terms in the sec. Please refer to this list and its definition.
 
 * ColumnFile - A single file that represents column in a table. The file itself is composed of of at least 3 but at most 5 parts which are metdata, entity dictionary, value dictionary, entity index, and row goup.
 * Metadata - Store metadata about the column including statistics, when it was compressed if its compressed etc.
@@ -14,13 +14,13 @@ Before diving into the specification, I'd first like to highlight specific refer
 
 A column file is composed of 3 to 5 parts. They are 
 
-The first 3 parts of a column file is are merely reserved areas left up to the implementation to define. NOTE: Dictionaries are only necessary when variable length strings are used either identification of an entity or values for an entity. If the column is has no strings, then the lengths of the dictionary should be zero.
+The first 3 parts of a column file are reserved areas left up to the implementation to define. NOTE: Dictionaries are only necessary when variable length strings are used for values or entity identification. If a column has no strings, then the lengths of the dictionary should be zero.
 
 * Metadata
 * Entity Dictionary
 * Value Dictionary
 
-The next 2 parts of the column file are reserved and specify how the data should be layerd out. They are
+The next 2 parts of the columnfile are reserved and specify how the data should be layed out. They are
 
 * Entity index
 * RowGroup
@@ -29,11 +29,11 @@ The next 2 parts of the column file are reserved and specify how the data should
 
 ## Compressed/Uncompressed Lengths
 
-Each section of the armor file is preceded by lengths describing compressed and uncompressed length. Both lengths are allocated to use 4 bytes each. If the section is not compressed then that value should be zero.
+Each section within the armor file is preceded by lengths describing compressed and uncompressed length. Both lengths are allocated to use 4 bytes each. If a section is not compressed then that value should be zero.
 
 # Header
 
-Every column file must start with a 2 byte Magic header value. The header value is 
+Every column file must start with a 2 byte Magic header value. The header value for Armor is 
 
 ```
 0xA1EE
@@ -41,23 +41,23 @@ Every column file must start with a 2 byte Magic header value. The header value 
 
 # Metadata
 
-This section of Armor is reserved for storing all the metadata about the column file. The format is up to the implementation, but we may in the near future arrange for it to be JSON based. Ideal values for the metadata be like cardinality, column type, last updated, number of rows etc. In fact some readers and writers may depend on the metadata in order to read and write the column efficiently.
+This section of Armor is reserved for storing all the metadata about the columnfile. The format is up to the implementation, but we may in the near future strictly enforce it be JSON based. Ideal values for the metadata are values like cardinality, column data type, last updated, number of rows etc. The data in the metadata not only helps describe details about the columnfile but can be we used by readers or writers to either read the data or write the data in the most efficient way possible.
 
 # Dictionary (Entity and Value)
 
-Armor doesn't allow for variable length values to be stored non-encoded. This is to optimize storage space for repetitive values. Currently there is no official format for that the dictionary must be in, but it could be json, bidirectional, etc.   
+Armor doesn't allow for variable length values to be stored non-encoded. This is in order to optimize storage space for values that often repeat. It also allows Armor to store the values in such a way where it doesn't require a length to describe each and every variable length value. Currently dictionaries are read and written in JSON format, but these could be expanded to support more efficient dictionaries formats. NOTE: Some Armor use cases for dictionary require bidirectional support.  
 
 # EntityRecord Index
 
-The entity record index is a section of armor that keeps track of the entities within the column file it resides in. It is fixed paged length with 8 distinct parts. The parts are
+The entity record index is a section of armor that keeps track of the entities within the column file. It is fixed paged length records with 8 distinct parts. The parts are
 
 1. Entity ID
 
-The identifier of the entity. This must be an integer and be unique amongst the the entities on the table (not only within the file). For string based identifiers, they should record the business key and obtain a surrogate key from the entity dictionary section. Within the index there should only be entry per entity.
+The identifier of the entity. This must be an integer and be unique amongst the the entities with the entire table (not just the file). For string based identifiers, they should record the business key (which should be unique across the table) and obtain a surrogate key from the entity dictionary. Note: The surrogate is NOT unique across the table but only within the columnfile. Within the index there should only be one entry per entity.
 
 2. RowGroup offset
 
-This 4 byte value indicates where within the rowgroup the entity's value are for this column. It essentially is like a pointer with the rowgroup of where the the entities data reside.
+This 4 byte value indicates where within the rowgroup the start of an entity's value in the column. It essentially is like a pointer with the rowgroup.
 
 3. Value Length
 
