@@ -17,6 +17,7 @@ A column file is composed of 3 to 5 parts. They are
 The first 3 parts of a column file are reserved areas left up to the implementation to define. NOTE: Dictionaries are only necessary when variable length strings are used for values or entity identification. If a column has no strings, then the lengths of the dictionary should be zero.
 
 * Metadata
+* Format version
 * Entity Dictionary
 * Value Dictionary
 
