@@ -24,7 +24,8 @@ The Armor format has its advantages and disadvantages when it comes to other for
  * Format lends itself to fit various data patterns
 
 ## Disadvantages
- * The format doesn't lend itself to perfectly balanced columns.
+ * The format doesn't lend itself to perfectly balanced shards.
  * One to many style tables doesn't easily allow for partial updates of an entity.
  * Since columns are individual files, then ensuring consistency among column peers is more complex.
+
 
