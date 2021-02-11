@@ -40,6 +40,10 @@ Every column file must start with a 2 byte Magic header value. The header value 
 0xA1EE
 ```
 
+# Format Version
+
+A 4 byte version number. Readers/Writers should parse the version to determine whether they can supported the given version.
+
 # Metadata
 
 This section of Armor is reserved for storing all the metadata about the columnfile. The format is up to the implementation, but we may in the near future strictly enforce it be JSON based. Ideal values for the metadata are values like cardinality, column data type, last updated, number of rows etc. The data in the metadata not only helps describe details about the columnfile but can be we used by readers or writers to either read the data or write the data in the most efficient way possible.
