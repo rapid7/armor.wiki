@@ -69,7 +69,7 @@ Sometimes you may have a lot to write to but can't write in one big chunk. You c
 ## 7. All Done now just save.
 
 ```
-aw.save(xact, tenant, "target_tablename");
+aw.commit(xact, tenant, "target_tablename");
 ```
 
 ### 7a. Repeat steps 5-7 if so desired
