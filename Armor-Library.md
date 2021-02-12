@@ -8,6 +8,9 @@ In order to achieve these 3 points, this library has established a conventional 
 
 # Armor library convention
 
+Store
+
+/tenant/table/transactions/shard/convention
 
 
 
