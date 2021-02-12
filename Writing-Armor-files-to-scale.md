@@ -24,7 +24,7 @@ Tenant > Table > Shard > ColumnFile
 
 ## Tenant
 
-One of the main requirements for Armor was to support many different tenants and physically isolate their data. Being able to physically separate one tenants data from another has an advantage of smaller table sizes which leads to faster reads and writes. However, as if often the case supporting this type of multi-tenant approach with a streaming can be challenging when you have to constantly load and unload tables from your writer's disk or memory. If a pure stream appraoch is desired, what we've found is a micro-strategy may satisfy those needs. That with a combination of lots of shards can make it easier to execute stream like writes without a lot of content or heavy data transfer.
+One of the main requirements for Armor was to support many different tenants and physically isolate their data. Being able to physically separate one tenant's data from another has an advantage of smaller table sizes which leads to faster reads and writes. However, as if often the case supporting this type of multi-tenant approach along with stream like writes can be challenging when you have to constantly load and unload tables from a system's disk or memory. To obtain stream like performance the best approach using armor is to micro-batch meaning allow the writes to write a single entity or many entities amortized over time. Since should ensure a lower latency value with the need to batch write after collection X number of messages or waiting past a certain time period.
 
 ## Table
 
