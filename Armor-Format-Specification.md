@@ -6,18 +6,21 @@ Before diving into the specification, I'd first like to highlight specific refer
 * Metadata - Stores metadata about the column including statistics, when it was compressed if its compressed etc.
 * Entity - An atomic unit to write, update, and delete data in armor.
 * Dictionary - Encodes string values and assign surrogate integers within each file.
-* EntityIndex - An index that tracks the the state of entity within the rowgroup. Also contains extra information about its version, instanceId, and whether it still exists.
-* RowGroup - The section of armor that stores values for the columns. Think of it as all your row data resides here.
+* EntityIndex - An index that tracks the state of entity within the rowgroup. Also contains extra information about its version, instanceId, and whether it still exists.
+* RowGroup - The section of armor that stores values for the columns. Think of it as all your row data for that column resides here.
 * Roaring Bitmap - A technology used help keep track of null values using a type of compressed bitmap.
 
 # ColumnFile
 
-A column file is composed of 3 to 5 parts. They are 
+A column file is composed of 4 to 5 parts. 
 
-The first 3 parts of a column file are reserved areas left up to the implementation to define. NOTE: Dictionaries are only necessary when variable length strings are used for values or entity identification. If a column has no strings, then the lengths of the dictionary should be zero.
+The first two parts of a columnfile define the 
 
 * Metadata
 * Format version
+
+The next 2 parts of a column file are reserved for dictionaries. One is the entities dictionary which is for entities that use strings to define their entity id. The reason we require their ids to be encoded is to allow the entityIndex section be of fixed pages rather than variable width pages. The other dictionary is for values which aims to reduce the storage overhead for string types for columns that have a lot of repetitive values within the column. Dictionaries provided this repository are JSON based dictionaries, in the future this may change.
+
 * Entity Dictionary
 * Value Dictionary
 
