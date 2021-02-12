@@ -72,9 +72,9 @@ Sometimes you may have a lot to write to but can't write in one big chunk. You c
 aw.commit(xact, tenant, "target_tablename");
 ```
 
-### 7a. Repeat steps 5-7 if so desired
+### 7a. Repeat steps 4-7 if so desired
 
-At this point the changes are commited and is stored on the underlying store. However, it doesn't mean you have to start over if fact you can keep going until you are done. Once you are truly done and want to free underlying resources simple close the ArmorWriter.
+At this point the changes are committed and is stored on the underlying store. However, it doesn't mean you have to start over if fact you can keep going until you are done. Be sure to create a new transaction though, otherwise the system will reject it if it still exists. Once you are truly done and want to free underlying resources simple close the ArmorWriter.
 
 ```
 // I'm really done, free up the resources used during this write session.
