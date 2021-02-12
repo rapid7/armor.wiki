@@ -10,7 +10,7 @@ In order to achieve these 3 points, this library has established a conventional 
 
 ## Sharding
 
-
+All tables in Armor are expected to be sharded or divided up in sections. Sharding is determined by the writer's handling of the entity's id onto which shard it should route to. This is similar to ElasticSearch's sharding for documents where it takes a document's id and mods the hashcode to obtain a shard number. This library provides a similar approach but also it easy for more sophisticated shard strategies. This may be the case if you wanted to have better balanced shards.
 
 ## ColumnFiles are independent files
 
@@ -27,14 +27,29 @@ Independent Column files follow a simple naming convention of ${name}_${type} wh
 * Long - L
 * Float - F
 * Double - D
-
+* DateTime - DT
+* Boolean - B
 
 ## Transaction convention
 
-Because our main focus was integrating with a distributed remote file system like S3, our transaction convention is designed with the the boundaries of S3. In order to understand the reasoning behind the current approach, I'd like outline 2 features of s3's consistency model which are
+Because our main focus was integrating with a distributed remote file system like S3, our transaction model is designed within the boundaries of S3. In order to understand the reasoning behind the current approach, I'd like outline 2 features of s3's consistency model which are
 
 * read after new write is guarenteed
 * read after existing write is also guaranteed.
+
+as well as Armor's colunmn file convention that each file is independent of each other
+
+With these boundaries in place, we've taken a simple transactional model where we uncommitted writes are placed in a staging like directory (in this case a system's temporary storage). When the writer is set to commit, the commit process proceeds as follows.
+
+1. Upload the staging files to the remote destination using the unique transaction id generated earlier.
+2. Once completion is done, update the CURRENT file with the transaction. 
+3. At this point in time the new directory will be active as CURRENT has been updated by S3.
+
+Notice we don't overwrite the existing column files even with s3's guarantee because to truly ensure consistency, we must update all the shard's column files atomically not one at a time. (If we applied merged the columnfile into 1 and store that then that could work. Hence we leave open the possibility for merged columnfile).
+
+Rather we create brand new files for a shard which is guaranteed to exist if a read request is made. Once all the files have been saved, we then update the CURRENT file which points to the new set of files for the shard. This is also guaranteed, at which point we the new directory is active and the old deactivated.
+
+NOTE: Every update in Armor only requires a single shard or more to be updated. Thus it does not require a full download of all the shards and save. For this reason some shards with the table may have differing transactional values.
 
 ## Armor Storage convention
 
