@@ -2,9 +2,9 @@
 
 Before diving into the specification, I'd first like to highlight specific referenced terms in the sec. Please refer to this list and its definition.
 
-* ColumnFile - A single file that represents column in a table. The file itself is composed of of at least 3 but at most 5 parts which are metdata, entity dictionary, value dictionary, entity index, and row goup.
-* Metadata - Store metadata about the column including statistics, when it was compressed if its compressed etc.
-* Entity - An atomic unit to write, update, delete data in armor.
+* ColumnFile - A single file that represents a column in a table. The file itself is composed of of at least 3 but at most 5 parts which are metdata, version, entity dictionary, value dictionary, entity index, and row group.
+* Metadata - Stores metadata about the column including statistics, when it was compressed if its compressed etc.
+* Entity - An atomic unit to write, update, and delete data in armor.
 * Dictionary - Encodes string values and assign surrogate integers within each file.
 * EntityIndex - An index that tracks the the state of entity within the rowgroup. Also contains extra information about its version, instanceId, and whether it still exists.
 * RowGroup - The section of armor that stores values for the columns. Think of it as all your row data resides here.
