@@ -6,7 +6,7 @@ Armor is a entity based columnar storage format. It is column based similar to P
 
 # Reason for Armor
 
-We use a lot of PrestoDB, which in turn uses parquet over s3 to power some of our queries. However, we found the process of building parquet files using Spark/Java in our current deployment extremely cumbersome to code. We also found the reliance on a centralized hive metastore do be more of a burden in a multi-tenant environment. Overall our desire was to simplify the code and move away from depending on hive or external hadoop frameworks to write. We also employ a entity based workflow pipeline where our events  
+We use a lot of PrestoDB, which in turn uses parquet over s3 to power some of our queries. However, we found the process of building parquet files using Spark/Java in our current deployment extremely cumbersome to code. We also found the reliance on a centralized hive metastore do be more of a burden in a multi-tenant environment. We also employ a entity based workflow pipeline where our events provide the full state of an entity. With that in mind we looked at other PrestoDB connectors besides Parquet that could suit or needs including Druid, Cassandra, and ElasticSearch but none really.
 
 # How is Armor broken down
 
