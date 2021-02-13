@@ -4,6 +4,10 @@ Welcome to the armor wiki!
 
 Armor is a entity based columnar storage format. It is column based similar to Parquet but is focused on building column based tables in a fashion that is easy to write to. We achieve this by taking a entity based approach. So rather than strictly inserting/deleting/updating rows, we update entities. The entities can be a one to one or one to many fashion. Natively the file format tracks entities in an index like structure. This allows for implementations to quickly insert, update and delete the entities.
 
+# Reason for Armor
+
+We use a lot of PrestoDB, which in turn uses parquet over s3 to power some of our queries. However, we found the process of building parquet files using Spark/Java in our current deployment extremely cumbersome to code. We also found the reliance on a centralized hive metastore do be more of a burden in a multi-tenant environment. Overall our desire was to simplify the code and move away from depending on hive or external hadoop frameworks to write. We also employ a entity based workflow pipeline where our events  
+
 # How is Armor broken down
 
 There are three main parts to this repo which are armor-base (core support classes), armor-write (for writing armor files), and armor-read (for reading armor files). At its core Armor is just file format **_it does NOT define HOW to write to or read armor files_**. It use up to the implementation to decide what is the best way to read and write the files.
