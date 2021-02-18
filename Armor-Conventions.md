@@ -51,13 +51,14 @@ Rather we create brand new files for a shard which is guaranteed to exist if a r
 
 NOTE: Every update in Armor only requires a single shard or more to be updated. Thus it does not require a full download of all the shards and save. For this reason some shards with the table may have differing transactional values.
 
-## Armor Layout convention
+## Armor TimeSeries/File Layout convention
 
-In order to support multi-tenancy, all files for a tenant a separated by path at the root level. This is followed by the table which is broken up by shard. Within a shard may find 1-X transaction folders. To know which folder is active, simple cat the CURRENT file which should point to the latest. Clicking on the folder you should then see the column files for that shard.
+In order to support multi-tenancy, all files for a tenant are separated by path at the root level. 
 
 ```
 /${tenant}/${table}/${shard}/${transaction}/columnFile
 ```
+
 
 
 
