@@ -31,6 +31,8 @@ Independent Column files follow a simple naming convention of ${name}_${type} wh
 
 ## Transaction convention
 
+**IMPORTANT: Armor's transaction model doesn't handle concurrent write requests from 2 or more processes on the same table. It is required that writes establish their own locking standard either at the table or tenant level before one starts to write to the tables. There are various ways to establish external locks include existing RDBS approaches, Redis locks or DynamoDB locks.**
+
 Because our main focus was integrating with a distributed remote file system like S3, our transaction model is designed within the boundaries of S3. In order to understand the reasoning behind the current approach, I'd like outline 2 features of s3's consistency model which are
 
 * read after new write is guaranteed
