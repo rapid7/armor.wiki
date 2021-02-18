@@ -2,11 +2,21 @@ Welcome to the armor wiki!
 
 # What is Armor
 
-Armor is a entity based columnar storage format. It is column based similar to Parquet but is focused on building column based tables in a fashion that is easy to write to. We achieve this by taking a entity based approach. So rather than strictly inserting/deleting/updating rows, we update entities. The entities can be a one to one or one to many fashion. Natively the file format tracks entities in an index like structure. This allows for implementations to quickly insert, update and delete the entities.
+Armor is a entity based columnar storage format. It is column based similar to Parquet but is focused on building column based tables in a fashion that is easy to write to. We achieve this by taking a entity based approach. So rather than strictly inserting/deleting/updating rows, we update entities. The entities can be a one to one or one to many fashion. Natively the file format tracks entities in an index like structure. This allows for inserts, updates and deletes to be fast.
 
-# Reason for Armor
+# Reasons for Armor
 
-We use a lot of PrestoDB, which in turn uses parquet over s3 to power some of our queries. However, we found the process of building parquet files using Spark/Java in our current deployment extremely cumbersome to code. We also found the reliance on a centralized hive metastore do be more of a burden in a multi-tenant environment. We also employ a entity based workflow pipeline where our events provide the full state of an entity. With that in mind we looked at other PrestoDB connectors besides Parquet that could suit or needs including Druid, Cassandra, and ElasticSearch but none really.
+  We use a lot of PrestoDB with parquet on s3. However, over the years we found building parquet to be a labor intensive process. The main reason why is that our parquet pipeline requires multi-tenancy in the thousands. It is also required that the data is isolated such that no 2 tenants reside on the same partition. We can do this in part via schema isolation using Hive as our metastore. However, working directly with the Hive metastore isn't as straightforward and finding the right libraries and versions for upgrades can be a big pain. 
+  Another pain point is how we build Parquet files which is through Spark. We've developed a sophisticated system where we have multiple Spark clusters that continuously run and integrate but that approach has its limits and isn't easy to maintain. Finally we use spark because we wanted the simplicity of using Spark's Dataframes to build parquet files. However, this leads to inefficient updates since the Spark DataFrame approach is ideal for large batch jobs. 
+   We've looked at using the java libraries to directly write Parquet as well, but found that approach to be laborious for our developers. We also did some research and proof of concepts with the Cassandra connector, ElasticSearch connector and Druid connector. However, all the connectors weren't designed to push large amount of results over the wire to PrestoDB. Thus we came to the conclusion that we had to build our format that could fit our use case requirements which were.
+
+1. Optimized for updating entities (our pipeline deals with entities and thus the full up to date state of the entity is passed from subystem to subsystem). For our format, we assume we will be updating entities.
+2. No centralized metastore. Schema and tenant discovery is dynamic. There is no pre provision process that is required to write. Simply write when ready.
+3. Must be mult-tenant at the data level.
+4. Simplified ways to write data. Essentially collect entities, start transaction, transform, write, and commit.
+5. Simple ingestion architecture, simply pull data from a queue, and write directly to a table. No centralized cluster management system or staging directory.
+6. Performant writes
+7. Timeseries support, similar to Druid.
 
 # How is Armor broken down
 
@@ -21,7 +31,7 @@ Writing Armor files can be customized to suit whatever the use-case is, but out 
 The Armor format has its advantages and disadvantages when it comes to other formats, below is a general list between the pros/cons.
 
 ## Pros
- * Very simple format with little influence from outside frameworks. It was designed to be used by micoservices.
+ * Very simple format with little influence from outside frameworks. It was designed to be used by mico-service like ingestors.
  * The format lends itself to faster writes when compared to its peers due to the built-in index each column stores.
  * Allows for soft deletes
  * Columns are individual pieces and are completely independent from other columns within the same table.
