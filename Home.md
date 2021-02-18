@@ -7,7 +7,9 @@ Armor is a entity based columnar storage format. It is column based similar to P
 # Reasons for Armor
 
   We use a lot of PrestoDB with parquet on s3. However, over the years we found building parquet to be a labor intensive process. The main reason why is that our parquet pipeline requires multi-tenancy in the thousands. It is also required that the data is isolated such that no 2 tenants reside on the same partition. We can do this in part via schema isolation using Hive as our metastore. However, working directly with the Hive metastore isn't as straightforward and finding the right libraries and versions for upgrades can be a big pain. 
+
   Another pain point is how we build Parquet files which is through Spark. We've developed a sophisticated system where we have multiple Spark clusters that continuously run and integrate but that approach has its limits and isn't easy to maintain. Finally we use spark because we wanted the simplicity of using Spark's Dataframes to build parquet files. However, this leads to inefficient updates since the Spark DataFrame approach is ideal for large batch jobs. 
+
    We've looked at using the java libraries to directly write Parquet as well, but found that approach to be laborious for our developers. We also did some research and proof of concepts with the Cassandra connector, ElasticSearch connector and Druid connector. However, all the connectors weren't designed to push large amount of results over the wire to PrestoDB. Thus we came to the conclusion that we had to build our format that could fit our use case requirements which were.
 
 1. Optimized for updating entities (our pipeline deals with entities and thus the full up to date state of the entity is passed from subystem to subsystem). For our format, we assume we will be updating entities.
