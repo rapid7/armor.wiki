@@ -55,9 +55,9 @@ Out of the box, the library provides both multi-tenant and timeseries support. I
 ```
 /${tenant}/${table}/${interval}/${intervalStart}/${shard}/${transaction}/columnFile
 ```
-At the root level, everything is partitioned by tenant. This is followed by a listing of tables within the tenant. To support timeseries, we define the interval which is can be all, monthly daily etc in minutes. This is followed up by the start of the interval and then shard and last transaction.
+At the root level, everything is partitioned by tenant. This is followed by a listing of tables within the tenant. To support timeseries, we define the interval which is can be SINGLE, MONTHLY, DAILY etc. This is followed up by the start of the interval and then shard and last transaction.
 
-The default interval is SINGLE, which is basically gives you the current. Its startInterval is the 1970-01-01T00:00:00Z, which is the epoch start time. 
+The default interval is SINGLE, which is basically gives you the latest and greatest. Its startInterval is the 1970-01-01T00:00:00Z, which is the epoch start time. 
 
 
 
