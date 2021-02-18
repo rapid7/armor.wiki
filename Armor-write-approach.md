@@ -1,4 +1,4 @@
-# Writing Armor files to scale in a multi-tenant fashion.
+# Armor write architecture
 
 The Armor file format defines how data should be saved in a columnar style format. It doesn't outline how writing and building an Armor file should be done. When this project was started we wanted had four goals in mind 
 
