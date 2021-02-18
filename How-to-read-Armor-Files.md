@@ -4,7 +4,7 @@ There are a couple approaches for reading Armor files. This section explores rea
 
 ## Using the ReadStore
 
-Probably the easiest approach is using the builtin readstore implementations. Both the s3 and file readstore can be used locally with proper access permission setup. However, both of these readstores assume the data layout in a conventional pattern which is
+Probably the easiest approach is using the built-in readstore implementations. Both the s3 and file readstore can be used locally with proper access permission setup. However, both of these readstores assume the data layout in a conventional pattern which is
 
 ```
 /directoryRoot/tenant/table/interval/intervalStart/shard/transaction/columnfiles.*
@@ -79,20 +79,20 @@ facs.getMetadata() // Get the column's metadata
 
 ## Directly reading the ColumnFile
 
-You can also directly read the columnfile and handle section of the Armor file you wish to use. This just requires a DataInputStream into the file. The semantics might change later on but for now it looks like this
+You can also directly read the columnfile and process the sections of the Armor file you wish to use. All it requires is a DataInputStream constructed from the file. The semantics might change later on but for now it looks like this
 
 ```
    ColumnFileReader cfr = new ColumnFileReader();
-    cfr.read(inputStream, (section, is, compressed, uncompressed) -> { // inputream should be DataInputStream
+    cfr.read(inputStream, (section, metadata, is, compressed, uncompressed) -> { // inputream should be DataInputStream
       try {
         if (section == ArmorSection.ENTITY_DICTIONARY) {
           return readEntityDictionary(is, compressed, uncompressed);
         } else if (section == ArmorSection.VALUE_DICTIONARY) {
-          return readValueDictionary(is, compressed, uncompressed, cfr.getColumnMetadata());
+          return readValueDictionary(is, compressed, uncompressed, metadata);
         } else if (section == ArmorSection.ENTITY_INDEX) {
           return readEntityIndex(is, compressed, uncompressed);
         } else if (section == ArmorSection.ROWGROUP) {
-          return readRowGroup(is, compressed, uncompressed, cfr.getColumnMetadata());
+          return readRowGroup(is, compressed, uncompressed, metadata);
         } else
           return 0;
       } catch (IOException ioe) {
@@ -106,13 +106,18 @@ You can also directly read the columnfile and handle section of the Armor file y
 
 ## Using the ColumnWriter to read
 
-Another way to read armor files is to use the ColumnWriter. This class is the main class that handles updates to new or pre-existing armor files. Unlike Readers though, the writer only loads a portion of the column file in memory which is the entity index, dictionaries and metadata. The RowGroup as well as the entity index are stored locally on a system's disk before pushing out when a save is committed.
+Another way to read armor files is to use the ColumnWriter. This class is the main class that handles writes for armor files. Unlike Readers though, the writer only loads the dictionary, and entity index into memory the rest is stored in temporary storage until the writer is closed.
 
-You can easily load a ColumnWriter with an pre-existing armor file. The best way to do this is via the WriteStore implementation. Similar to the read the just establish a write store and then call the load
+You can easily load a ColumnWriter with an pre-existing armor file. Below is an example
 
+```
+try (ColumnFileWriter writer = new ColumnFileWriter(new DataInputStream(Files.newInputStream(columnFile, StandardOpenOption.READ)),
+     new ColumnShardId(shardId, columnId))) {
+}
+```
 
 ## Using the driver tools
 
-The repository also comes provides a modules that packages a set of drivers your can run as an executable JAR. Each of these drivers can do a couple of things for splitting data, reading data or extracting data from the armor. You may find this to be useful if you are analyzing the contents of the armor file. Below is a listing of the files.
+This repository also comes provides a set of executable jars you can use to do various analysis on the column files. See the armor-tools module for details. But basically depending on which tool, most will read the section and output the contents into a more human readable format. 
 
 
