@@ -5,3 +5,4 @@
 * [Reading Armor Files Locally](https://github.com/rapid7/armor/wiki/How-to-read-Armor-Files)
 * [Writing Armor File](https://github.com/rapid7/armor/wiki/Lets-start-writing-Armor-Files)
 * [Write architecture](https://github.com/rapid7/armor/wiki/Armor-write-approach)
+* [Performance metrics](https://github.com/rapid7/armor/wiki/Performance-Metrics)
