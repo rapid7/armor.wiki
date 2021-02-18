@@ -3,20 +3,19 @@ This library out of the box provides ways to read/write single Armor column file
 1. Simple easy to use API Armor files.
 2. Dynamic schema discovery
 3. Multi-tenant
+4. Time Series support
 
-In order to achieve these 3 points, this library has established a conventional pattern for storing the data. Using convention rather than explicit storing locations allows to use to avoid a centralized metastore approach. Rather the goal is to assume the files are setup in a certain way such that we know which tenant, what tables, and what columns exist.
+In order to achieve these 3 points, this library has established a convention for storing the data. Using convention rather than storing location values allows us to use to avoid a centralized metastore. Rather the goal is to assume the files are setup in a certain way such that we can dynamical inspect which tenant, what tables, and what columns exist.
 
 # Armor library convention
 
 ## Sharding
 
-All tables in Armor are expected to be sharded or divided up in sections. Sharding is determined by the writer's handling of the entity's id onto which shard it should route to. This is similar to ElasticSearch's sharding for documents where it takes a document's id and mods the hashcode to obtain a shard number. This library provides a similar approach but also it easy for more sophisticated shard strategies. This may be the case if you wanted to have better balanced shards.
+All tables are expected to be sharded. Sharding is determined by the how the writer maps an entity's unique id to a shard number. This is similar to ElasticSearch's sharding approach for documents where it takes a document's id and mods the hashcode to obtain a shard number within an index. This library provides a similar approach but also it allows for customized sharding strategies. For example you may track which entities are on which shard in another system and for the sake a balancing shards may map the entity to that an smaller shard. With this approach you bypass the mod/hashcode approach with a complete customized version.
 
 ## ColumnFiles are independent files
 
-For now column files are independent files with no strict dependencies on other column files. Its up to the Shard to determine whether are group of column files pass its criteria for consistency. As a result each column file holds its own file descriptor and doesn't depend on an external centralized store for any other values. Thus unlike storage formats like Parquet or Druid's segment file, a reader can strictly only download the column of interest.
-
-However, aggregating a shard's column files into 1 file has benefits especially in terms of managing consistency and better efficiency if most of the queries span all the columns in the first place. Which is why may define a standard for grouping these file into one.
+For now column files are independent files with no strict dependencies on other column files. This means you can technically read a column and write columns independent of other columns. This can lead for higher faster reads and writes. However, with this freedom brings about a higher criteria for consistency checks between columns within a shard. For example, if there is no consistency checking then columns A, B, C may arrange their entity's data each in their own unique order. This library via the ShardWriter ensure both the order and rows per entity align both on write and commit stages. 
 
 ## ColumnFile Naming convention
 
@@ -34,30 +33,33 @@ Independent Column files follow a simple naming convention of ${name}_${type} wh
 
 Because our main focus was integrating with a distributed remote file system like S3, our transaction model is designed within the boundaries of S3. In order to understand the reasoning behind the current approach, I'd like outline 2 features of s3's consistency model which are
 
-* read after new write is guarenteed
-* read after existing write is also guaranteed.
+* read after new write is guaranteed
+* read after existing write is also guaranteed. (recently released)
 
-as well as Armor's colunmn file convention that each file is independent of each other
+Also consider colunmnfile convention where each file is independent of each other
 
-With these boundaries in place, we've taken a simple transactional model where we uncommitted writes are placed in a staging like directory (in this case a system's temporary storage). When the writer is set to commit, the commit process proceeds as follows.
+With these boundaries in place, we've taken a simple transactional model where uncommitted writes are placed in a staging like directory co-located with the ingestor's process. (in this case a system's temporary storage). When the writer commits, the commit process proceeds as follows.
 
 1. Upload the staging files to the remote destination using the unique transaction id generated earlier.
-2. Once completion is done, update the CURRENT file with the transaction. 
-3. At this point in time the new directory will be active as CURRENT has been updated by S3.
+2. Once upload is done, update the CURRENT file with the transaction. 
+3. At this point in time the new directory will be active because CURRENT was the last to be updated.
 
-Notice we don't overwrite the existing column files even with s3's guarantee because to truly ensure consistency, we must update all the shard's column files atomically not one at a time. (If we applied merged the columnfile into 1 and store that then that could work. Hence we leave open the possibility for merged columnfile).
+Notice we don't overwrite the existing column files even with s3's guarantee because to be truly consistent in this manner, we must update all the shard's column files atomically not one at a time. (If we used a aggregate columnfile approach like Druid's smoosh approach then that could work).
 
-Rather we create brand new files for a shard which is guaranteed to exist if a read request is made. Once all the files have been saved, we then update the CURRENT file which points to the new set of files for the shard. This is also guaranteed, at which point we the new directory is active and the old deactivated.
-
-NOTE: Every update in Armor only requires a single shard or more to be updated. Thus it does not require a full download of all the shards and save. For this reason some shards with the table may have differing transactional values.
+NOTE: Every update in Armor only requires a single shard or more to be updated. Thus it does not require a full download of all the shards and save. For this reason some shards within the same table may have differing transactional values.
 
 ## Armor TimeSeries/File Layout convention
 
-In order to support multi-tenancy, all files for a tenant are separated by path at the root level. 
+Out of the box, the library provides both multi-tenant and timeseries support. In order to support both, the convention for directory layout  structure is as follows.... 
 
 ```
-/${tenant}/${table}/${shard}/${transaction}/columnFile
+/${tenant}/${table}/${interval}/${intervalStart}/${shard}/${transaction}/columnFile
 ```
+At the root level, everything is partitioned by tenant. This is followed by a listing of tables within the tenant. To support timeseries, we define the interval which is can be all, monthly daily etc in minutes. This is followed up by the start of the interval and then shard and last transaction.
+
+The default interval is SINGLE, which is basically gives you the current. Its startInterval is the 1970-01-01T00:00:00Z, which is the epoch start time. 
+
+
 
 
 
