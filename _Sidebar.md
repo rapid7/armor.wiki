@@ -2,4 +2,4 @@
    * [Terminology](https://github.com/rapid7/armor/wiki/Terminology)
 * [Armor File Format](https://github.com/rapid7/armor/wiki/Armor-Format-Specification)
 * [Armor Conventions](https://github.com/rapid7/armor/wiki/Armor-Conventions)
-* [Armor Read Armor Files](https://github.com/rapid7/armor/wiki/How-to-read-Armor-Files)
+* [Reading Armor Files](https://github.com/rapid7/armor/wiki/How-to-read-Armor-Files)
