@@ -6,18 +6,17 @@ Armor is a entity based columnar storage format. It is column based similar to P
 
 # Reasons for Armor
 
-  We use a lot of PrestoDB with parquet on s3. However, over the years we found building parquet to be a labor intensive process. The main reason why is that our parquet pipeline requires multi-tenancy in the thousands. It is also required that the data is isolated such that no 2 tenants reside on the same partition. We can do this in part via schema isolation using Hive as our metastore. However, working directly with the Hive metastore isn't as straightforward and finding the right libraries and versions for upgrades can be a big pain. 
+  We use a lot of PrestoDB with parquet on s3. However, over the years we found building parquet files to be a labor intensive process. The main reason is that our parquet building pipeline supports multiple tenants (in the thousands). Thus no 2 tenants can have their data reside in the same partition. We fulfill this requirement via schema isolation using Hive as our metastore. There were provision an tenant's tables and have it point to an tenant specific s3 path. However, working directly with the Hive metastore isn't as straightforward and requires you to use their libraries to do what other would be simple JDBC style schema management tasks. We also found upgrading the metastore version to also be an arduous task.
 
-  Another pain point is how we build Parquet files which is through Spark. We've developed a sophisticated system where we have multiple Spark clusters that continuously run and integrate but that approach has its limits and isn't easy to maintain. Finally we use spark because we wanted the simplicity of using Spark's Dataframes to build parquet files. However, this leads to inefficient updates since the Spark DataFrame approach is ideal for large batch jobs. 
+  Another pain point is how we build Parquet files, which is through Spark. Currently we've developed a sophisticated auto-scaling system where we have multiple Spark clusters that continuously integrates data streaming in. However, the approach has its limits and isn't easy to maintain. The main reason we chose Spark is due to the simplicity of using SparkSQL create parquet files. However, we also found this leads to inefficient updates since the SparkSQL/DataFrame is really meant for large batch jobs.
+  So after checking out how to directly write our own parquet files and researching alternative storage mechanisms that presto supported such as ElasticSearch, Druid, Cassandra, etc. We came to the conclusion that we had to build our format that could fit our requirements and unique aspects of our pipeline which were.....
 
-   We've looked at using the java libraries to directly write Parquet as well, but found that approach to be laborious for our developers. We also did some research and proof of concepts with the Cassandra connector, ElasticSearch connector and Druid connector. However, all the connectors weren't designed to push large amount of results over the wire to PrestoDB. Thus we came to the conclusion that we had to build our format that could fit our use case requirements which were.
-
-1. Optimized for updating entities (our pipeline deals with entities and thus the full up to date state of the entity is passed from subystem to subsystem). For our format, we assume we will be updating entities.
-2. No centralized metastore. Schema and tenant discovery is dynamic. There is no pre provision process that is required to write. Simply write when ready.
-3. Must be mult-tenant at the data level.
-4. Simplified ways to write data. Essentially collect entities, start transaction, transform, write, and commit.
-5. Simple ingestion architecture, simply pull data from a queue, and write directly to a table. No centralized cluster management system or staging directory.
-6. Performant writes
+1. Optimized for updating entities (our pipeline deals with entities and thus the full up to date state of the entity is passed from subsystem to subsystem). For our new format, we assume we will be updating up to date entities per event.
+2. We desire no centralized metastore. Schema and tenant discovery is dynamic. There is no pre provision process that is required to write. Simply write when ready.
+3. Must be multi-tenant at the data level. We found the data had to completely partition by tenant in some manner in order to perform.
+4. Enable simplified ways to write data. Essentially being able to write Armor files in as little lines of code as possible for developers.
+5. Simple ingestion architecture. Our parquet building pipeline is somewhat complex. We desired a simple architecture where input is the queue and output is the storage system. Ingestors will take messages from the queue and write to the store directly. We didn't want staging directories, multiple write transformations, or any kind of centralized system orchestrating the writes. Essentially it has to be decentralized.
+6. Performant writes for a single message update.
 7. Timeseries support, similar to Druid.
 
 # How is Armor broken down
