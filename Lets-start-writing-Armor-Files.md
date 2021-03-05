@@ -23,6 +23,7 @@ for (MyBusinessObject mbo : mybusinessObjects) {
 }
 aw.write(xact, tenant, "target_tablename", Interval.SINGLE, Instant.now(), entitiesToWrite);
 aw.commit(xact, tenant, "target_tablename");
+aw.close();
 ```
 
 ## 0. Determine locking mechanism
