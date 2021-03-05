@@ -3,7 +3,11 @@
 ArmorWriters provide APIs to allow data to be written in a time series style format that is multi-tenant. This is achieved through via hierarchy. For example both the provided File and S3 write stores, store data in this manner.
 
 ```
-/root/tenant/table/interval/intervalStart/....
+/root/tenant/table/interval/intervalStart/
+/root/tenant1/tv_table/weekly/2020-09-21T00:00:00Z/....
+/root/tenant1/tv_table/weekly/2020-09-28T00:00:00Z/....
+/root/tenant1/tv_table/weekly/2020-10-05T00:00:00Z/....
+
 ```
 
 Lets break down the time series pieces in detail.
@@ -47,5 +51,4 @@ In this case, the first write will write to the current week while the second wr
 
 ## Table
 
-
-## 
+Going back to table, keep mind table is a collection of intervals tied together. Thus there is no special table_a_monthly or table_a_weekly. However, even though the table appears as one among the intervals underneath it really be all stored individually.
