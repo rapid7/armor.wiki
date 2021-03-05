@@ -9,15 +9,15 @@ Armor is a entity based columnar storage format. It is column based similar to P
   We use a lot of PrestoDB with parquet on s3. However, over the years we found building parquet files to be a labor intensive process. The main reason is that our parquet building pipeline supports multiple tenants (in the thousands). Thus no 2 tenants can have their data reside in the same partition. We fulfill this requirement via schema isolation through the Hive metastore. Using the metastore gives us the ability to isolate customer's data on s3 but also require you use their libraries execute schema management commands. This in our minds added unneeded complexity especially when had to upgrade between versions.
 
   Another pain point in our pipeline is how we build Parquet files via Spark. Currently we've developed a sophisticated auto-scaling system where we have multiple Spark clusters that continuously integrates data streaming in. However, the approach has its limits and isn't easy to manage and extend. The reason we chose Spark is due to the simplicity of using SparkSQL to create parquet files. However, we also found this can lead to inefficient updates for small updates (couple rows or entities).
-  We looked into write our own parquet files without Spark and alternative storage formats that presto supported such as ElasticSearch, Druid, Cassandra, etc. But all in all we came to the conclusion that we had to build our format that could fit our unique desires which were.....
+  We looked into writing our own parquet files without Spark or using alternative storage formats that presto supported such as ElasticSearch, Druid, Cassandra, etc. But all in all we came to the conclusion that we had to build our format that could fit our unique desires which were.....
 
 1. Optimized for updating entities (our pipeline deals with entities and thus the full up to date state of the entity is passed from subsystem to subsystem). For our new format, we assume we will be updating up to date entities per event.
-2. We desire a decentralized metastore where schema and tenant discovery is dynamic. There is no pre provision process that is required to write. Simply write when ready.
-3. Must be multi-tenant at the storage level. We found the data had to completely partition by tenant in some manner in order to perform.
-4. Enable simplified ways to write data, ideally the semantics of the write can be capture in one screen.
-5. Simple architecture. Our parquet building pipeline is somewhat complex. Our desire is to build an extremely simple architecture where ingestors will take messages from a queue and write to the store directly. The desire to avoid staging directories from one system to another, complex transformations, centralized write orchestration.
-6. Performant writes for a single to small set of messages per tenant.
-7. Timeseries support.
+2. We desire a decentralized metastore where schema and tenant discovery is dynamic. There is no pre provision process required to write.
+3. Must be multi-tenant at the storage level. We found the data had to completely partition by tenant in some manner truly perform.
+4. Enable simplified ways to write data, ideally the semantics of the write to a table can be capture in one screen capture.
+5. Simple architecture. Our parquet building pipeline is complex. Our desire is to build an extremely simple architecture where ingestors will take messages from a queue, convert the message to an object and write to the table directly. Our desire to avoid multiple staging directories, multiple-complex transformations, and centralized write orchestration logic.
+6. Writes for a single or small set of messages per tenant must be fast.
+7. Out of the box time-series support.
 
 # How is Armor broken down
 
@@ -40,7 +40,7 @@ The Armor format has its advantages and disadvantages when it comes to other for
 
 ## Cons
  * The format doesn't lend itself to perfectly balanced shards.
- * One to many style tables doesn't allow for partial updates of an entity.
+ * For one to many tables, partial updates of an entity isn't allowed.
  * Since columns are individual files, then ensuring consistency among column peers is more complex.
 
 
