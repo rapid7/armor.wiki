@@ -52,3 +52,11 @@ In this case, the first write will write to the current week while the second wr
 ## Table
 
 Going back to table, keep mind table is a collection of intervals tied together. Thus there is no special table_a_monthly or table_a_weekly. However, even though the table appears as one among the intervals underneath it really be all stored individually.
+
+## Performance
+
+Outside of writing and building the entities, performance is really determined by the underlying storage technology. Currently there is only s3 and file system store, so performance is really tied to how fast s3 can store or what kind of disks the file system store is using.
+
+## Reading intervals
+
+Currently only via presto are you able to see the interval and interval starts as queryable values. Teh 
