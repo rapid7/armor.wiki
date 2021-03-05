@@ -1,4 +1,4 @@
-1 billion mock table read tests
+Concurrent 1 billion table presto read tests
 
 ```
 select avg(compliance)
@@ -8,6 +8,13 @@ FROM (
         from armor."org111222".target_tablename GROUP BY assetid )
 )
 ```
+
+| Concurrent Queries | query time (seconds) |
+| ------------------ | -------------------- |
+|1|7|
+|5|30|
+|10|55|
+|20|105|
 
 
 
@@ -21,6 +28,14 @@ select avg(compliance) FROM (
 )
 
 ```
+
+| Concurrent Queries | query time (seconds) |
+| ------------------ | -------------------- |
+|1|9|
+|5|40|
+|10|77|
+|20|156|
+
 
 8 core, 16 hyperthreads, JVM 8GB RAM
 
