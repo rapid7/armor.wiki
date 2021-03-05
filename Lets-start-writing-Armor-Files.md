@@ -26,9 +26,11 @@ aw.commit(xact, tenant, "target_tablename");
 aw.close();
 ```
 
-## 0. Determine locking mechanism
+## 0. Determine locking mechanism and include armor-write library.
 
 Armor doesn't provide table or row level locks. Thus if two or more processes update the same table, then you'll run into race condition issues like lost updates. It is important that that the writer before writing to a table or tenant's data obtain a external lock. The grain for the lock should either be at the table or tenant level. There are many external locking approaches you can do including using existing RDBS, redis, or dynamo to establish external software locks.
+
+Also import the latest version of armor-write into your pom.
 
 ## 1. Determine how many shards you want your table to be
 
@@ -112,6 +114,8 @@ aw.close(); // Can also use try-resources pattern as well.
 # Recap
 
 Notice there is no need to pre-define schemas and coordinate with some meta-store. The Armor libraries via convention can discover what tenants are out there, the columns for the table etc. Everything should be dynamic in terms of schema creation, discovery and inspection.
+
+Please also check out [Write Deployment considerations](https://github.com/rapid7/armor/tree/master/armor-write)
 
 
 
