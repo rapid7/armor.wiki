@@ -6,3 +6,4 @@
 * [Writing Armor File](https://github.com/rapid7/armor/wiki/Lets-start-writing-Armor-Files)
 * [Write architecture](https://github.com/rapid7/armor/wiki/Armor-write-approach)
 * [Performance metrics](https://github.com/rapid7/armor/wiki/Performance-Metrics)
+* [PrestoDB integration](https://github.com/rapid7/armor/wiki/Performance-Metrics)
