@@ -1,6 +1,29 @@
 # Overview
 
-For java developers, you should find writing Armor files to be a very easy process with the given builtin libraries. This page goes step by step to outline the minimum steps to get going.
+For java developers, you should find writing Armor files to be a very easy process. This page goes step by step to outline the minimum steps to get going. However, below is a short blurb code snippet.
+
+```
+ShardStrategy shardStrategy = new ModShardStrategy(16)
+FileWriteStore fws = new FileWriteStore(Paths.get("/myfoot"), shardStrategy) {
+ArmorWriter aw = ArmorWriter("mywritername", fws, Compression.ZSTD, 16) {
+String xact = aw.startTransaction();
+List<ColumnName> columns = Arrays.asList(
+    new ColumnName("name", DataType.STRING.getCode()),
+    new ColumnName("size", DataType.INTEGER.getCode())
+    new ColumnName("version", DataType.STRING.getCode());
+List<Entity> entitiesToWrite = new ArrayList<>();
+
+for (MyBusinessObject mbo : mybusinessObjects) {
+   String entityId = mbo.getUuid();
+   Entity entity = Entity.buildEntity("uuid", entityId, System.currentTime(), "", columns);
+   for (NameSizeVersion nsv : mbo.getNameSizeVersions()) {
+       entity.addRow(mbo.getName(), mbo.getSize(), mbo.getVersion());
+   }
+   entitiesToWrite.add(entity);
+}
+aw.write(xact, tenant, "target_tablename", Interval.SINGLE, Instant.now(), entitiesToWrite);
+aw.commit(xact, tenant, "target_tablename");
+```
 
 ## 0. Determine locking mechanism
 
@@ -33,7 +56,7 @@ Now you need to create a writer that uses the store you created earlier. You'll 
 
 
 ```
-ArmorWriter aw = ArmorWriter("myWriter", fws, Compression.ZSTD, 16, null, null) {
+ArmorWriter aw = ArmorWriter("myWriter", fws, Compression.ZSTD, 16) {
 String xact = aw.startTransaction();
 ```
 
