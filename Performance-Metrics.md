@@ -33,7 +33,7 @@ select avg(compliance) FROM (
 
 * 2 or more tests were run
 * Local box testing
-* **Reading with armor was with the SlowReader API** *
+* **Reading with armor was with the SlowReader API**
 
 10 million record writes
 | Run 1 | Run 2 | Run 3 | Run 4 |
