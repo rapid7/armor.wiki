@@ -57,7 +57,7 @@ Going back to table, keep mind table is a collection of intervals tied together.
 
 Outside of writing and building the entities, performance is really determined by the underlying storage technology. Currently there is only s3 and file system store, so performance is really tied to how fast s3 can store or what kind of disks the file system store is using.
 
-## Types of timeseries
+## Timeseries storage patterns
 
 Event based
 
@@ -68,4 +68,4 @@ Snapshot point in time
 
 ## Reading intervals
 
-Currently only via presto are you able to see the interval and interval starts as queryable values. Teh 
+Currently only via presto are you able to see and query the interval and interval starts values. For other apis, you can probably use the Store interfaces to list or do any filtering based off interval and interval starts. 
