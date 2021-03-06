@@ -59,12 +59,30 @@ Outside of writing and building the entities, performance is really determined b
 
 ## Timeseries storage patterns
 
-Event based
+You can probably leverage a couple of storage patterns for storing time based data that may suit certain uses cases. The library provides apis that allows you implement certain timeseries storage patterns.
 
-Snapshot point in time
+### Event based
+
+Out of the box without any adjustments you can setup an event based time-series pattern where the datapoints represent each write call. You don't need to do anything in this case.
+
+### Archive snapshot
+
+Some analytical query patters assume there is an archive snapshot pattern, where for a certain date the a snapshot is created based off another date. Most of the time its the date of invocation but sometimes it maybe some past date. In any case you we provide two apis in the writer that allows you to snapshot one date to another date easily in ArmorWriter.
+
+```
+  public void snapshotCurrentToInterval(String tenant, String table, Interval interval, Instant timestamp);
+  public void copyPreviousIntervalSliceIfNewDestination(String tenant, String table, Interval interval, Instant timestamp);
+```
+
+For more control the WriteStore provides
+
+```
+  void copyShard(ShardId shardIdDst, ShardId shardIdSrc);
+```
 
 ## Data retention
 
+Armor doesn't provide any logic for data retention. However, for S3 based deployments we tag each object with their corresponding interval. From this you can then leverage S3 lifecycle rules to define retention via tag values. 
 
 ## Reading intervals
 
