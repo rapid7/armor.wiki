@@ -14,7 +14,7 @@ Armor is a entity based columnar storage format. It is column based similar to P
 1. Optimized for updating entities (our pipeline deals with entities and thus the full up to date state of the entity is passed from subsystem to subsystem). For our new format, we assume we will be updating up to date entities per event.
 2. We desire a decentralized metastore where schema and tenant discovery is dynamic. There is no pre provision process required to write.
 3. Must be multi-tenant at the storage level. We found the data had to completely partition by tenant in some manner truly perform.
-4. Enable simplified ways to write data, ideally the semantics of the write to a table can be capture in one screen capture.
+4. Coding for writing to a table is simple. Ideally everything can be captured in one screen.
 5. Simple architecture. Our parquet building pipeline is complex. Our desire is to build an extremely simple architecture where ingestors will take messages from a queue, convert the message to an object and write to the table directly. Our desire is to avoid multiple staging directories, multiple-complex transformations, and centralized write orchestration approach.
 6. Writes for a single or small set of messages per tenant must be fast.
 7. Out of the box time-series support.
