@@ -10,7 +10,7 @@ Probably the easiest approach is using the built-in readstore implementations. B
 /directoryRoot/tenant/table/interval/intervalStart/shard/transaction/columnfiles.*
 ```
 
-You'll notice columnfiles follow the pattern of "columnName_type" so it could be like "name_S" for name column of string type. This stylistic pattern allows for dynamic schema discovery with need of a centralized database to store table definition. You'll notice metadata files at various levels within the hierarchy. These metadata files are created or updated per save operation.
+You'll notice columnfiles follow the pattern of "columnName_type" so it could be like "name_S" for name column of string type. This stylistic pattern allows for dynamic schema discovery without the need for a centralized metastore. You'll notice metadata files at various levels within the hierarchy. These metadata files are created or updated per save.
 
 Once you establish your ReadStore, you can now use 2 of the Readers we ship which are...
 
