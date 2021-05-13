@@ -2,9 +2,25 @@ Welcome to the armor wiki!
 
 # What is Armor
 
-Armor is a entity based columnar storage format. It is column based similar to Parquet but is focused on building column based tables in a fashion that is easy and fast to write to. We achieve this by taking an entity based approach towards writing. Rather than strictly inserting/deleting/updating rows, we update entities. The entities can be a one to one or one to many fashion. Natively the file format tracks entities in an index like structure, which allows for inserts, updates and deletes to be fast.
+Armor is an **entity** based columnar storage file format. Similar to Parquet and ORC, Armor.
 
-# Reasons for Armor
+# Why Armor? What 
+
+
+
+1. Inflexible time-consuming process to build columunar storage files.
+
+
+
+2. Time series
+
+
+3. Complexity
+3. Cost
+
+
+
+
 
   We use a lot of PrestoDB with parquet on s3. However, over the years we found building parquet files to be a labor intensive process. The main reason is that our parquet building pipeline supports multiple tenants (in the thousands). Thus no 2 tenants can have their data reside in the same partition. We fulfill this requirement via schema isolation through the Hive metastore. Using the metastore gives us the ability to isolate customer's data on s3 but also require you use their libraries execute schema management commands. This in our minds added unneeded complexity especially when had to upgrade between versions.
 
