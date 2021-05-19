@@ -4,34 +4,27 @@ Welcome to the armor wiki!
 
 Armor is an **entity** based columnar storage file format. Similar to Parquet and ORC.
 
-# Why Armor? What problem are we trying to solve.
+# Why Armor? What problems are we trying to solve.
 
 The reasons for Armor stems from our initial use of our Emr/Spark/Parquet/Presto ingestion pipeline. Although it works we had some major pain points that motivated us to want to improve our current process. To give you a better idea of what problems we faced here are some of the issues we faced.
 
-* High Learning curve
+**Complex Deployment from top to bottom**
 
-We are very reliant on EMR/Hive/Spark/S3/Parquet to build Parquet files. These set of technologies is dependent on the hadoop framework to run on. Thus to get started on this whole process requires a good knowledge not only of Parquet, but Spark and Hadoop. Our desire was to simplify the process such that even a junior developer can start building these files on day 1.
+Due to our dependence on Spark we are forced to rely on a Hadoop based cluster such Amazon EMR. Now it is possible to run Spark standalone but it isn't the convention that most Spark applications are run in. Doing the unconventional things in itself brings about further unknown complexities. On top of that most Spark applications are job based meaning run once vs run perpetually. We monitor the amount of work and the state of each clusters and constantly see if we need to submit more jobs, kill jobs, kill clusters, create clusters etc. 
 
-* Complex and Rigid system.
+Another complexity is the need for a Hive metastore. The hive metastore is required for Presto to read parquet files. Without it presto doesn't know what the shape of the parquet tables looks like. Thus in order to use Presto and Parquet you'll need Hive. However, requiring a metastore is cumbersome. First the hive metastore database (postgres or mysql backed) is abstracted by the Hive library. This abstraction can present problems since a) Upgrading between versions is risky b) The client-side libraries that are available to interact with the hive metastore aren't easy to use. In fact we've found that simpler using a hadoop cluster to connect to the metastore and executing jobs to perform essentially SQL like operations. Finally for multi-tenant deployments where a schema equates to one tenant, executing standard DDL statements is taxing. Things like adding or dropping a column requires spanning through all schemas. Adding new tenants requires a DDL scripts to be run against. 
 
-Spark in itself needs to run Hadoop like framework.
+**High Learning curve**
 
+Our stack in this domain is comprised of Presto/EMR/Hadoop/Hive/Spark/S3/Parquet. Though these technologies are popular and well-known. They are not as ubiquitous in the java world such as Spring. What we have found is that most Java developers have very little experience in these technologies and finding someone to fill these roles isn't as easy. On top of that I've found some of these technologies to does require a lot of background and experience to really be adept in it. Thus I would say the learning curve for becoming good in these sets of technologies is high.
 
+**Time series support**
 
+One thing that we found to be lacking in our rollout for building parquet files is the slow nature of building time based tables. For us, we snapshot each and every table for each tenant on a weekly basis. The snapshot approach though is slow in nature and if you want to snapshot at smaller intervals such as hour or day then the process of snapshoting over so many tables across all tenants may go over the interval you desire to establish. Another drawback is that each and every new snapshot must be notified to Hive of its existence. Another strong tight coupling with metastore.
 
-Another inflexible aspect we constantly run into is the need for a centralized metastore. In most cases this isn't an issue when your set of tables is static. However our multi-tenant implementation is a schema per tenant. So on top of having to provision schemas for each new tenant, making small changes like adding, dropping columns becomes a time consuming process. On top of that, the hive abstraction over the metastore made a JDBC style SQL statement turn into a hive statement. To sum it up, there is really no reason for the have metastore except to know what the data will look like. 
-
-* Complexity
-
-One of the major drawbacks we had towards using Spark (various streams, job batch like system, spark needs to run in a spark container les
-
+Finally the  
 
 
-
-2. Time series
-
-
-3. Complexity
 3. Cost
 
 
