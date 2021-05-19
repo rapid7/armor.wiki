@@ -14,7 +14,9 @@ Due to our dependence on Spark we are forced to rely on a Hadoop based cluster s
 
 Another complexity is the need for a Hive metastore. The hive metastore is required for Presto to read parquet files. Without it presto doesn't know what the shape of the parquet tables looks like. Thus in order to use Presto and Parquet you'll need Hive. However, requiring a metastore is cumbersome. First the hive metastore database (postgres or mysql backed) is abstracted by the Hive library. This abstraction can present problems since a) Upgrading between versions is risky b) The client-side libraries that are available to interact with the hive metastore aren't easy to use. In fact we've found that simpler using a hadoop cluster to connect to the metastore and executing jobs to perform essentially SQL like operations. Finally for multi-tenant deployments where a schema equates to one tenant, executing standard DDL statements is taxing. Things like adding or dropping a column requires spanning through all schemas. Adding new tenants requires a DDL scripts to be run against.
 
-Finally 
+Finally building the right type of spark clusters is a process. Often you you'll want the right mix of resources allocated between workers and masters to achieve an expected level of performance. This really varies per pipeline and thus adds another of complexity that has to be understood in order to achieve optimal performance. Below is an AWS tuning guide for EMR Spark clusters.
+
+[best-practices-for-successfully-managing-memory-for-apache-spark-applications-on-amazon-emr](https://aws.amazon.com/blogs/big-data/best-practices-for-successfully-managing-memory-for-apache-spark-applications-on-amazon-emr/)
 
 ## **High Learning curve**
 
@@ -34,10 +36,6 @@ Due to the clustered nature of running Hadoop, you often pay a premium since you
 
 
 
-  We use a lot of PrestoDB with parquet on s3. However, over the years we found building parquet files to be a labor intensive process. The main reason is that our parquet building pipeline supports multiple tenants (in the thousands). Thus no 2 tenants can have their data reside in the same partition. We fulfill this requirement via schema isolation through the Hive metastore. Using the metastore gives us the ability to isolate customer's data on s3 but also require you use their libraries execute schema management commands. This in our minds added unneeded complexity especially when had to upgrade between versions.
-
-  Another pain point in our pipeline is how we build Parquet files via Spark. Currently we've developed a sophisticated auto-scaling system where we have multiple Spark clusters that continuously integrates data streaming in. However, the approach has its limits and isn't easy to manage and extend. The reason we chose Spark is due to the simplicity of using SparkSQL to create parquet files. However, we also found this can lead to inefficient updates for small updates (couple rows or entities).
-  We looked into writing our own parquet files without Spark or using alternative storage formats that presto supported such as ElasticSearch, Druid, Cassandra, etc. But all in all we came to the conclusion that we had to build our format that could fit our unique desires which were.....
 
 1. Optimized for updating entities (our pipeline deals with entities and thus the full up to date state of the entity is passed from subsystem to subsystem). For our new format, we assume we will be updating up to date entities per event.
 2. We desire a decentralized metastore where schema and tenant discovery is dynamic. There is no pre provision process required to write.
