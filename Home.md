@@ -6,18 +6,24 @@ Armor is an **entity** based columnar storage file format. Similar to Parquet an
 
 # Why Armor? What problem are we trying to solve.
 
-The reasons for Armor stems from our initial use of our Emr/Spark/Parquet/Presto ingestion pipeline. Although it works we had some major pain points that motivated us to want to improve our current process. To give you a better idea of what problems we faced here is a list of some issues.
+The reasons for Armor stems from our initial use of our Emr/Spark/Parquet/Presto ingestion pipeline. Although it works we had some major pain points that motivated us to want to improve our current process. To give you a better idea of what problems we faced here are some of the issues we faced.
 
-* Learning curve
+* High Learning curve
+
 We are very reliant on EMR/Hive/Spark/S3/Parquet to build Parquet files. These set of technologies is dependent on the hadoop framework to run on. Thus to get started on this whole process requires a good knowledge not only of Parquet, but Spark and Hadoop. Our desire was to simplify the process such that even a junior developer can start building these files on day 1.
 
-* Inflexible
+* Complex and Rigid system.
+
+Spark in itself needs to run Hadoop like framework.
+
+
+
 
 Another inflexible aspect we constantly run into is the need for a centralized metastore. In most cases this isn't an issue when your set of tables is static. However our multi-tenant implementation is a schema per tenant. So on top of having to provision schemas for each new tenant, making small changes like adding, dropping columns becomes a time consuming process. On top of that, the hive abstraction over the metastore made a JDBC style SQL statement turn into a hive statement. To sum it up, there is really no reason for the have metastore except to know what the data will look like. 
 
-* Complex
+* Complexity
 
-One of the major drawbacks we had towards using Spark is the fact that
+One of the major drawbacks we had towards using Spark (various streams, job batch like system, spark needs to run in a spark container les
 
 
 
