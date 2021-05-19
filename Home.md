@@ -54,6 +54,9 @@ While we designed and built armor we also tackled the time-series features that 
 
 No metastore, no cluster allow us to tune and optimize for cost more efficiently. Instead of having to run 100 instances we could perhaps do to the same level of ingestion for 10 instances or 20 containers. It is much easier to extract more power in this model than the cluster model than a master/worker cluster model. 
 
+# How does Armor work
+
+
 # How is Armor broken down
 
 There are three main parts to this repo which are armor-base (core support classes), armor-write (for writing armor files), and armor-read (for reading armor files).
