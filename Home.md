@@ -50,7 +50,11 @@ This approach could be improved in terms of performance and in terms of semantic
 ```
 POST my-index/1
 {
-  "values": [{1, 100, "fred", "texas"},{1, 120, "fred", "california"},{1, -1, "tom", "vermont"},{1, 300, "tom", "california"}]
+  "values": [
+      {1, 100, "fred", "texas"},
+      {1, 120, "fred", "california"},
+      {1, -1, "tom", "vermont"},
+      {1, 300, "tom", "california"}]
 }
 ```
 
@@ -77,6 +81,8 @@ Armor is just a library where our goal is provide simple APIs to build tables. T
 ## **Supports time series**
 
 While we designed and built armor we also tackled the time-series features that we lacked but desired. The Armor api provides simple ways to dynamically create time based tables at various intervals down to the minute level. Because its all calendar based it can leap years, daylight savings to have accurate intervals for weeks, days, and months. 
+
+## **No diffing, more natural way to update entityes
 
 ## **Low Cost easy to quantify**
 
