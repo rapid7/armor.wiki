@@ -8,23 +8,27 @@ Armor is an **entity** based columnar storage file format. Similar to Parquet an
 
 The reasons for Armor stems from our initial use of our Emr/Spark/Parquet/Presto ingestion pipeline. Although it works we had some major pain points that motivated us to want to improve our current process. To give you a better idea of what problems we faced here are some of the issues we faced.
 
-##**Complex Deployment from top to bottom**
+## **Complex Deployment from top to bottom**
 
 Due to our dependence on Spark we are forced to rely on a Hadoop based cluster such Amazon EMR. Now it is possible to run Spark standalone but it isn't the convention that most Spark applications are run in. Doing the unconventional things in itself brings about further unknown complexities. On top of that most Spark applications are job based meaning run once vs run perpetually. We monitor the amount of work and the state of each clusters and constantly see if we need to submit more jobs, kill jobs, kill clusters, create clusters etc. 
 
-Another complexity is the need for a Hive metastore. The hive metastore is required for Presto to read parquet files. Without it presto doesn't know what the shape of the parquet tables looks like. Thus in order to use Presto and Parquet you'll need Hive. However, requiring a metastore is cumbersome. First the hive metastore database (postgres or mysql backed) is abstracted by the Hive library. This abstraction can present problems since a) Upgrading between versions is risky b) The client-side libraries that are available to interact with the hive metastore aren't easy to use. In fact we've found that simpler using a hadoop cluster to connect to the metastore and executing jobs to perform essentially SQL like operations. Finally for multi-tenant deployments where a schema equates to one tenant, executing standard DDL statements is taxing. Things like adding or dropping a column requires spanning through all schemas. Adding new tenants requires a DDL scripts to be run against. 
+Another complexity is the need for a Hive metastore. The hive metastore is required for Presto to read parquet files. Without it presto doesn't know what the shape of the parquet tables looks like. Thus in order to use Presto and Parquet you'll need Hive. However, requiring a metastore is cumbersome. First the hive metastore database (postgres or mysql backed) is abstracted by the Hive library. This abstraction can present problems since a) Upgrading between versions is risky b) The client-side libraries that are available to interact with the hive metastore aren't easy to use. In fact we've found that simpler using a hadoop cluster to connect to the metastore and executing jobs to perform essentially SQL like operations. Finally for multi-tenant deployments where a schema equates to one tenant, executing standard DDL statements is taxing. Things like adding or dropping a column requires spanning through all schemas. Adding new tenants requires a DDL scripts to be run against.
 
-##**High Learning curve**
+Finally 
+
+## **High Learning curve**
 
 Our stack in this domain is comprised of Presto/EMR/Hadoop/Hive/Spark/S3/Parquet. Though these technologies are popular and well-known. They are not as ubiquitous in the java world such as Spring. What we have found is that most Java developers have very little experience in these technologies and finding someone to fill these roles isn't as easy. On top of that I've found some of these technologies to does require a lot of background and experience to really be adept in it. Thus I would say the learning curve for becoming good in these sets of technologies is high.
 
-##**Time series support**
+## **Time series support**
 
 One thing that we found to be lacking in our rollout for building parquet files is the slow nature of building time based tables. For us, we snapshot each and every table for each tenant on a weekly basis. The snapshot approach though is slow in nature and if you want to snapshot at smaller intervals such as hour or day then the process of snapshoting over so many tables across all tenants may go over the interval you desire to establish. Another drawback is that each and every new snapshot must be notified to Hive of its existence. Another strong tight coupling with metastore.
 
 Another feature that we'd like to enable is recording events over time, which is basically the opposite of snapshoting. However, trying to build this type of table using Spark across thousands of tenants is complex. Perhaps it is beyond the design of what Spark is meant for. But the lack of the ability to build these type of tables precludes us from providing richer features to our users.
 
-##**Cost**
+## **Cost**
+
+Due to the clustered nature of running Hadoop, you often pay a premium since you must run at least 1 master and 1 worker to launch 1 cluster dedicated for ingesting. However, most often you'll need to run at least 2 if not 3 or more workers to be able to concurrently process more events and tables. Not only is there additional cost in running these clusters but there is additional cost in maintaining a metastore as well as maintaining and orchestrating the clusters. 
 
 
 
