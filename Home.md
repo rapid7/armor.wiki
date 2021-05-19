@@ -2,7 +2,7 @@ Welcome to the armor wiki!
 
 # What is Armor
 
-Armor is an **entity** based columnar storage file format. Similar to Parquet and ORC.
+Armor library that defines an **entity** based columnar storage file format, similar to Parquet and ORC. The library provides ways to read and write armor files easily. This armor tables were designed to be read by Presto but can be read via the library as well.
 
 # Why Armor? What problems are we trying to solve.
 
@@ -32,41 +32,38 @@ Another feature that we'd like to enable is recording events over time, which is
 
 Due to the clustered nature of running Hadoop, you often pay a premium since you must run at least 1 master and 1 worker to launch 1 cluster dedicated for ingesting. However, most often you'll need to run at least 2 if not 3 or more workers to be able to concurrently process more events and tables. Not only is there additional cost in running these clusters but there is additional cost in maintaining a metastore as well as maintaining and orchestrating the clusters. 
 
+# How does Armor address the problems?
 
+## **Simple architecture leads to simple deployment**
 
+All you need to build Armor tables is to know Java and use the library. There is no dependence on frameworks, technologies and other libraries. Deploying a pipeline to start and building armor tables is super simple. You can have a single thread or process build and update a portion of an armor table in safe consistent fashion. This gives you the ability to run many java based microservices on host machines, VMs or containers that write to many different or the same table. 
 
+On top of that, there is no metastore required to pre-define what you'll be building. Rather the table definitions are based off what you build. This includes time based tables, columns, schemas that you had to define before you started writing.
 
+Finally Armor tables can reside on simple to use file-systems like S3 and standard file systems. All you have to do is pick the file-system and a root destination. Armor will then start to build armor tables in a multi-tenant fashion.
 
-1. Optimized for updating entities (our pipeline deals with entities and thus the full up to date state of the entity is passed from subsystem to subsystem). For our new format, we assume we will be updating up to date entities per event.
-2. We desire a decentralized metastore where schema and tenant discovery is dynamic. There is no pre provision process required to write.
-3. Must be multi-tenant at the storage level. We found the data had to completely partition by tenant in some manner truly perform.
-4. Coding for writing to a table is simple. Ideally everything can be captured in one screen.
-5. Simple architecture. Our parquet building pipeline is complex. Our desire is to build an extremely simple architecture where ingestors will take messages from a queue, convert the message to an object and write to the table directly. Our desire is to avoid multiple staging directories, multiple-complex transformations, and centralized write orchestration approach.
-6. Writes for a single or small set of messages per tenant must be fast.
-7. Out of the box time-series support.
+## **Low learning curve**
+
+Armor is just a library where our goal is provide simple APIs to build tables. There is no need to learn a framework or memorize an abundant set of APIs and settings to get started. Or goal here is have even the most junior java developer start to write Armor tables as easily as possible. If you know experience building java applications then it shouldn't take more than a hour to get started.
+
+## **Supports time series**
+
+While we designed and built armor we also tackled the time-series features that we lacked but desired. The Armor api provides simple ways to dynamically create time based tables at various intervals down to the minute level. Because its all calendar based it can leap years, daylight savings to have accurate intervals for weeks, days, and months. 
+
+## **Cost**
+
+No metastore, no cluster allow us to tune and optimize for cost more efficiently. Instead of having to run 100 instances we could perhaps do to the same level of ingestion for 10 instances or 20 containers. It is much easier to extract more power in this model than the cluster model than a master/worker cluster model. 
 
 # How is Armor broken down
 
-There are three main parts to this repo which are armor-base (core support classes), armor-write (for writing armor files), and armor-read (for reading armor files). At its core Armor is just file format **_it does NOT define HOW to write to or read armor files_**.
+There are three main parts to this repo which are armor-base (core support classes), armor-write (for writing armor files), and armor-read (for reading armor files).
 
-However, the library does provide a set of patterns and classes to read and write Armor files. On the read side we primarily deal with 2 ways to read armor files which is locally on disk via a set of APIs or a specialized reader that reads the file as quickly and efficiently as possible in order to run on PrestoDB.
+The library does provide a set of patterns and classes to read and write Armor files. On the read side we primarily deal with 2 ways to read armor files which is locally on disk via a set of APIs or a specialized reader that reads the file as quickly and efficiently as possible in order to run on PrestoDB.
 
-Writing Armor files can be customized to suit whatever the use-case is, but out of the box we provide ways to write Armor files either to local disk or Amazon S3. Both assume a distributed file system to the transactional pattern is setup to support transactions on distributed file systems. There is probably a ton of other ways and destinations you can write armor files to, but as of today, we primarily are focused on writing to S3 in the most consistent, transactional, and efficient way possible.
+Writing Armor files can be customized to suit whatever the use-case is, but out of the box we provide ways to write Armor files either to local disk or Amazon S3. Either approach supports transactions.
 
-# Armor Format Advantages/Disadvantages
-
-The Armor format has its advantages and disadvantages when it comes to other formats, below is a general list between the pros/cons.
-
-## Pros
- * Very simple format with little influence from outside frameworks. It was designed to be used by mico-service like ingestors.
- * The format lends itself to faster writes when compared to its peers due to the built-in index each column stores.
- * Allows for soft deletes
- * Columns are individual pieces and are completely independent from other columns within the same table.
- * Format lends itself to fit various data patterns.
-
-## Cons
+# Armor Weak-points
  * The format doesn't lend itself to perfectly balanced shards.
- * For one to many tables, partial updates of an entity isn't allowed.
- * Since columns are individual files, then ensuring consistency among column peers is more complex.
+ * Since Armor is entity based where one entity has one to many rows. There is no way to update just a portion of an entity. Users are responsible that each update contains the full state of the entity. 
 
 
