@@ -44,8 +44,17 @@ VALUES(1, -1, "tom", "vermont")
 VALUES(1, 300, "tom", "california")
 commit()
 ```
+ORM frameworks like Hibernate make this extremely simple for the developer to do. The above example could be done simply like this if your POJO is fully initialized.
 
-This approach could be improved in terms of performance and in terms of semantics. A more natural fit for this type of ingestion can be found in document style databases. Say the above set of values is captured in one document it should be as simple as indexing the document below. For example if you have used ElasticSearch before it could look like this.
+```
+MyObj pojo = getPojo()
+tx = session.beginTransaction();
+session.update(pojo)
+tx.commit()
+
+```
+
+This approach could be improved in terms of performance. Document style databases have shown the ability to quickly updates whole documents because all of the potential values related to the 
 
 ```
 POST my-index/1
@@ -82,7 +91,9 @@ Armor is just a library where our goal is provide simple APIs to build tables. T
 
 While we designed and built armor we also tackled the time-series features that we lacked but desired. The Armor api provides simple ways to dynamically create time based tables at various intervals down to the minute level. Because its all calendar based it can leap years, daylight savings to have accurate intervals for weeks, days, and months. 
 
-## **No diffing, more natural way to update entityes
+## **No diffing, more natural way to update entities**
+
+We took inspiration for how a document databases can update a single document extremely fast and tried to emulate that behavior. We also tried to make the API similar to the simplicity of Hibernate thus giving developer are more domain driven approach for updating entities.
 
 ## **Low Cost easy to quantify**
 
