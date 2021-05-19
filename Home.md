@@ -28,6 +28,21 @@ One thing that we found to be lacking in our rollout for building parquet files 
 
 Another feature that we'd like to enable is recording events over time, which is basically the opposite of snapshoting. However, trying to build this type of table using Spark across thousands of tenants is complex. Perhaps it is beyond the design of what Spark is meant for. But the lack of the ability to build these type of tables precludes us from providing richer features to our users.
 
+## **Requires diffing**
+
+This often applies to a good number of data ingestion pipelines where often some part of the pipeline has to execute a diff against what is stored and what is coming in. For relational databases you often do this by deleting and then inserting like this.
+
+```
+DELETE FROM table where id = 1
+INSERT INTO TABLE (id, col1, col2, col3)
+VALUES(1, 100, "fred", "texas")
+VALUES(1, 120, "fred", "california")
+VALUES(1, -1, "tom", "vermont")
+VALUES(1, 300, "tom", "california")
+```
+
+
+
 ## **High Cost, hard to optimize**
 
 Due to the clustered nature of running Hadoop, you often pay a premium since you must run at least 1 master and 1 worker to launch 1 cluster dedicated for ingesting. However, most often you'll need to run at least 2 if not 3 or more workers to be able to concurrently process more events and tables. Not only is there additional cost in running these clusters but there is additional cost in maintaining a metastore as well as maintaining and orchestrating the clusters. 
