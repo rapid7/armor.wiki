@@ -22,13 +22,13 @@ Finally building the right type of spark clusters is a process. Often you you'll
 
 Our stack in this domain is comprised of Presto/EMR/Hadoop/Hive/Spark/S3/Parquet. Though these technologies are popular and well-known. They are not as ubiquitous in the java world such as Spring. What we have found is that most Java developers have very little experience in these technologies and finding someone to fill these roles isn't as easy. On top of that I've found some of these technologies to does require a lot of background and experience to really be adept in it. Thus I would say the learning curve for becoming good in these sets of technologies is high.
 
-## **Time series support**
+## **Lack true of Time series**
 
 One thing that we found to be lacking in our rollout for building parquet files is the slow nature of building time based tables. For us, we snapshot each and every table for each tenant on a weekly basis. The snapshot approach though is slow in nature and if you want to snapshot at smaller intervals such as hour or day then the process of snapshoting over so many tables across all tenants may go over the interval you desire to establish. Another drawback is that each and every new snapshot must be notified to Hive of its existence. Another strong tight coupling with metastore.
 
 Another feature that we'd like to enable is recording events over time, which is basically the opposite of snapshoting. However, trying to build this type of table using Spark across thousands of tenants is complex. Perhaps it is beyond the design of what Spark is meant for. But the lack of the ability to build these type of tables precludes us from providing richer features to our users.
 
-## **Cost**
+## **High Cost, hard to optimize**
 
 Due to the clustered nature of running Hadoop, you often pay a premium since you must run at least 1 master and 1 worker to launch 1 cluster dedicated for ingesting. However, most often you'll need to run at least 2 if not 3 or more workers to be able to concurrently process more events and tables. Not only is there additional cost in running these clusters but there is additional cost in maintaining a metastore as well as maintaining and orchestrating the clusters. 
 
@@ -50,7 +50,7 @@ Armor is just a library where our goal is provide simple APIs to build tables. T
 
 While we designed and built armor we also tackled the time-series features that we lacked but desired. The Armor api provides simple ways to dynamically create time based tables at various intervals down to the minute level. Because its all calendar based it can leap years, daylight savings to have accurate intervals for weeks, days, and months. 
 
-## **Cost**
+## **Low Cost easy to quantify**
 
 No metastore, no cluster allow us to tune and optimize for cost more efficiently. Instead of having to run 100 instances we could perhaps do to the same level of ingestion for 10 instances or 20 containers. It is much easier to extract more power in this model than the cluster model than a master/worker cluster model. 
 
