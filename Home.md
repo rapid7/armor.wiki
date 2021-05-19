@@ -30,18 +30,31 @@ Another feature that we'd like to enable is recording events over time, which is
 
 ## **Requires diffing**
 
-This often applies to a good number of data ingestion pipelines where often some part of the pipeline has to execute a diff against what is stored and what is coming in. For relational databases you often do this by deleting and then inserting like this.
+This often applies to a good number of data ingestion pipelines where often some part of the pipeline has to execute a diff against an entity often identified by a unique key. Often you'll load what is stored into memory and compare what you are getting. Systems will then execute deletes, updates, inserts to accommodate this pattern. 
+
+More efficient approaches push this logic down into the data layer. Essentially attempting to avoid the cost of the diff by executing a delete/insert. For example a simple way to do this in a relational database is this.
 
 ```
+start_xact()
 DELETE FROM table where id = 1
 INSERT INTO TABLE (id, col1, col2, col3)
 VALUES(1, 100, "fred", "texas")
 VALUES(1, 120, "fred", "california")
 VALUES(1, -1, "tom", "vermont")
 VALUES(1, 300, "tom", "california")
+commit()
 ```
 
+This approach could be improved in terms of performance and in terms of semantics. A more natural fit for this type of ingestion can be found in document style databases. Say the above set of values is captured in one document it should be as simple as indexing the document below. For example if you have used ElasticSearch before it could look like this.
 
+```
+POST my-index/1
+{
+  "values": [{1, 100, "fred", "texas"},{1, 120, "fred", "california"},{1, -1, "tom", "vermont"},{1, 300, "tom", "california"}]
+}
+```
+
+In our view, the latter is a more natural approach from our executes than the former.
 
 ## **High Cost, hard to optimize**
 
