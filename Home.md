@@ -54,20 +54,7 @@ tx.commit()
 
 ```
 
-This approach could be improved in terms of performance. Document style databases have shown the ability to quickly updates whole documents because all of the potential values related to the 
-
-```
-POST my-index/1
-{
-  "values": [
-      {1, 100, "fred", "texas"},
-      {1, 120, "fred", "california"},
-      {1, -1, "tom", "vermont"},
-      {1, 300, "tom", "california"}]
-}
-```
-
-In our view, the latter is a more natural approach from our executes than the former.
+Performance wise this can be fast or slow but it is much more domain driven which is a plus. Spark doesn't provide this level of abstraction so developers generally must use the former pattern to accomplish this. Performance wise either isn't ideal approach isn't idea because there could be a lot of network shuffling and table row shifting to execute this type of write operation.
 
 ## **High Cost, hard to optimize**
 
@@ -93,14 +80,13 @@ While we designed and built armor we also tackled the time-series features that 
 
 ## **No diffing, more natural way to update entities**
 
-We took inspiration for how a document databases can update a single document extremely fast and tried to emulate that behavior. We also tried to make the API similar to the simplicity of Hibernate thus giving developer are more domain driven approach for updating entities.
+We tailed our API in a similar simple fashion like Hibernate. It is very domain driven and easy for the user to understand. Underneath the covers, we designed the format to take advantage of the entity/domain driven process we were running in. You can check [here](dd) for further details but for a brief explanation here it is. 
+
+> The Armor file format maintains an entity index that tracks what portion of the file belongs to which entity. Since all of an entities and their data is store in a contiguous region of the file. For each new version of the entity we can simply append the new entity contents to the end file and soft delete the previous region. This avoid shuffling and makes it easy and fast to compact the soft deleted regions in one pass.
 
 ## **Low Cost easy to quantify**
 
 No metastore, no cluster allow us to tune and optimize for cost more efficiently. Instead of having to run 100 instances we could perhaps do to the same level of ingestion for 10 instances or 20 containers. It is much easier to extract more power in this model than the cluster model than a master/worker cluster model. 
-
-# How does Armor work
-
 
 # How is Armor broken down
 
