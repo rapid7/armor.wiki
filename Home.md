@@ -86,7 +86,7 @@ We tailored our API in a similar simple fashion to Hibernate. It is very domain 
 
 ## **Low Cost and easy to quantify**
 
-No metastore and no clusters allows us to tune and optimize for cost more efficiently. Instead of having to run 100 instances we could perhaps do to the same level of ingestion for 10 instances or 20 containers. It is much easier to extract more power in this way than the master/worker cluster model. 
+No metastore and no clusters allows us to tune and optimize for cost more efficiently. Instead of having to run 100 instances of say 20 clusters we could perhaps do to the same level of ingestion for 10 instances or 20 containers. It is much easier to extract more power in this way than the master/worker cluster model. 
 
 # How is Armor broken down
 
