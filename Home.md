@@ -22,7 +22,7 @@ Finally building the right type of spark clusters is a process. Often you you'll
 
 Our stack in this domain is comprised of Presto/EMR/Hadoop/Hive/Spark/S3/Parquet. Though these technologies are popular and well-known. They are not as ubiquitous in the java world such as Spring. What we have found is that most Java developers have very little experience in these technologies and finding someone to fill these roles isn't as easy. On top of that I've found some of these technologies to does require a lot of background and experience to really be adept in it. Thus I would say the learning curve for becoming good in these sets of technologies is high.
 
-## **Lack true of Time series**
+## **Lack of time series features**
 
 One thing that we found to be lacking in our rollout for building parquet files is the slow nature of building time based tables. For us, we snapshot each and every table for each tenant on a weekly basis. The snapshot approach though is slow in nature and if you want to snapshot at smaller intervals such as hour or day then the process of snapshoting over so many tables across all tenants may go over the interval you desire to establish. Another drawback is that each and every new snapshot must be notified to Hive of its existence. Another strong tight coupling with metastore.
 
