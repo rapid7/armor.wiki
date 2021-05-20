@@ -2,7 +2,7 @@ Welcome to the armor wiki!
 
 # What is Armor
 
-Armor library that defines an **entity** based columnar storage file format, similar to Parquet and ORC. The library provides ways to read and write armor files easily. This armor tables were designed to be read by Presto but can be read via the library as well.
+The Armor library defines an **entity** based columnar storage file format, similar to Parquet and ORC. The library provides ways to read and write armor files easily. This armor tables were designed to be read by Presto but can be read via the library as well.
 
 # Why Armor? What problems are we trying to solve.
 
