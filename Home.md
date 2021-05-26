@@ -18,6 +18,10 @@ Finally building the right type of spark clusters is a process. Often you you'll
 
 [best-practices-for-successfully-managing-memory-for-apache-spark-applications-on-amazon-emr](https://aws.amazon.com/blogs/big-data/best-practices-for-successfully-managing-memory-for-apache-spark-applications-on-amazon-emr/)
 
+Below is an overview of the deployment model we were trying to simplify. Notice the various technologies needed to be deployed, so from a soft cost perspective the cost is very high.
+
+![Complex deployment](https://github.com/rapid7/armor/blob/master/current-deployment.png)
+
 ## **High Learning curve**
 
 Our stack in this domain is comprised of Presto/EMR/Hadoop/Hive/Spark/S3/Parquet. Though these technologies are popular and well-known. They are not as ubiquitous in the java world such as Spring. What we have found is that most Java developers have very little experience in these technologies and finding someone to fill these roles isn't easy. On top of that I've found some of these technologies does require a lot of background and experience to really be adept in it. Thus I would say the learning curve for becoming adept in these sets of technologies is high.
@@ -69,6 +73,10 @@ All you need to build Armor tables is to know Java and use the library. There is
 On top of that, there is no metastore required to pre-define what you'll be building. Rather the table definitions are based off what you build. This includes time based tables, columns, and schemas that you had to define before you started writing.
 
 Finally Armor tables can reside on simple to use file-systems like S3 and standard file systems. All you have to do is pick the file-system and a root destination. Armor will then start to build tables for you in a multi-tenant fashion.
+
+Below is a potential deployment model given using either standard VMs or containers. In this scenario you only need Java to run on a host. Also notice the hive/mysql requirement is removed.
+
+![Simple deployment model with Armor](https://github.com/rapid7/armor/blob/master/new-deployment.png)
 
 ## **Low learning curve**
 
