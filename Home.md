@@ -74,11 +74,13 @@ On top of that, there is no metastore required to pre-define what you'll be buil
 
 Finally Armor tables can reside on simple to use file-systems like S3 and standard file systems. All you have to do is pick the file-system and a root destination. Armor will then start to build tables for you in a multi-tenant fashion.
 
+Parquet on the other hand is commonly built and read using frameworks like Spark or Hive. Building a Java application that directly writes or reads Parquet files requires importing hadoop libraries and has a more complex API to develop.
+
+https://blog.contactsunny.com/data-science/how-to-generate-parquet-files-in-java 
+
 Below is a potential deployment model given using either standard VMs or containers. In this scenario you only need Java to run on a host. Also notice the hive/mysql requirement is removed.
 
 ![Simple deployment model with Armor](https://github.com/rapid7/armor/blob/master/new-deployment.png)
-
-Parquet on the other hand requires a schema..
 
 ## **Low learning curve**
 
