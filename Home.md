@@ -70,7 +70,7 @@ Due to the clustered nature of running Hadoop, you often pay a premium since you
 
 All you need to build Armor tables is to know Java and use the library. There is no dependence on frameworks, technologies or other libraries. Building a pipeline to start and build armor tables is super simple. You can have a single thread or process build and update a portion of an armor table in safe consistent fashion. This gives you the ability to run many java based microservices on host machines, VMs or containers that write to many different tables or a single table. 
 
-On top of that, there is no metastore required to pre-define what you'll be building. Rather the table definitions are based off what you build. This includes time based tables, columns, and schemas that you had to define before you started writing.
+On top of that, there is no metastore required to pre-define what you'll be building. Rather the table definitions are based off of what you build. This includes time based tables, columns, and schemas that you had to define before you started writing.
 
 Finally Armor tables can reside on simple to use file-systems like S3 and standard file systems. All you have to do is pick the file-system and a root destination. Armor will then start to build tables for you in a multi-tenant fashion.
 
@@ -82,11 +82,11 @@ Parquet on the other hand requires a schema..
 
 ## **Low learning curve**
 
-Armor is just a library where our goal is provide simple APIs to build tables. There is no need to learn a framework or memorize an abundant set of APIs and settings to get started. Our goal here is to have even the most junior java developer start to write Armor tables as easily as possible. If you have experience building java applications then it shouldn't take more than a hour to get started.
+Armor is just a library where our goal is to provide simple APIs to build tables. There is no need to learn a framework or memorize an abundant set of APIs and settings to get started. Our goal here is to have even the most junior java developer start to write Armor tables as easily as possible. If you have experience building java applications then it shouldn't take more than an hour to get started.
 
 ## **Supports time series**
 
-While we designed and built armor we also tackled the lack of time-series features we encountered but desired. This means you can take advantage of the simple deployment model of Armor to integrate with Presto in a time-series based manner. This might be a good choice if you want to store your data like Druid or Pinot but without the hassle and difficulty of deploying and integrating such technologies with Presto. The Armor API provides simple ways to dynamically create time based tables at various time intervals even down to the minute level. Because its all calendar based it can handle leap years, daylight savings, etc with no problems. Also the Presto-Armor connector is fully aware of the time-series layout of Armor and applies this information when deciding which armor files to download and load.
+When we designed and built armor, we also tackled the lack of time-series capabilities in other solutions. This means you can take advantage of the simple deployment model of Armor to integrate with Presto in a time-series based manner. This might be a good choice if you want to store your data like Druid or Pinot but without the hassle and difficulty of deploying and integrating such technologies with Presto. The Armor API provides simple ways to dynamically create time based tables at various time intervals even down to the minute level. Because its all calendar based it can handle leap years, daylight savings, etc with no problems. Also the Presto-Armor connector is fully aware of the time-series layout of Armor and applies this information when deciding which armor files to download and load.
 
 ![Time series deployment](https://github.com/rapid7/armor/blob/master/timeseries.png)
 
