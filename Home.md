@@ -76,10 +76,10 @@ Finally Armor tables can reside on simple to use file-systems like S3 and standa
 
 Parquet on the other hand is commonly built and read using frameworks like Spark or Hive. Building a Java application that directly writes or reads Parquet files is possible. Below you'll find the various ways you can achieve this. However, notice all implementations below do not provide an ORM api. You may also find that many approaches require importing more than one library. Finally the APIs for this libraries doesn't lend itself to succinct and concise code, which is part of the reason why many turn to frameworks like Spark for that level of abstraction.
 
-https://www.jofre.de/?p=1459
-https://blog.contactsunny.com/data-science/how-to-generate-parquet-files-in-java
-https://github.com/apache/parquet-mr
-https://www.isolineltd.com/blog/reading-and-writing-parquet-files-in-different-languages.html 
+* https://www.jofre.de/?p=1459
+* https://blog.contactsunny.com/data-science/how-to-generate-parquet-files-in-java
+* https://github.com/apache/parquet-mr
+* https://www.isolineltd.com/blog/reading-and-writing-parquet-files-in-different-languages.html 
 
 Below is a potential deployment model given using either standard VMs or containers. In this scenario you only need Java to run on a host. Also notice the hive/mysql requirement is removed.
 
