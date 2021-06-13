@@ -6,7 +6,7 @@ The Armor library defines a columnar storage file format, similar to Parquet and
 
 # Why Armor? What problems are we trying to solve.
 
-The reasons for Armor stems from our initial use of our Emr/Spark/Parquet/Presto ingestion pipeline. Although it works we have had some major pain points that motivated us to want to improve our current process. To give you a better idea of what problems we faced here are some of the issues.
+The reasons for Armor stems from our initial use of our Emr/Spark/Parquet/Presto ingestion pipeline. Although it works we have had some major pain points that motivated us to want to improve our current process. Our goal here was to find a way simplify the way we build our tables such that a technology like Presto can read our tables easily. To give you a better idea of what problems we faced here are some of the issues.
 
 ## **Complex Deployment from top to bottom**
 
