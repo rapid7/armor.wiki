@@ -115,7 +115,7 @@ Writing Armor files can be customized to suit whatever the use-case is, but out 
 
 # Armor Weak-points
  * The format doesn't lend itself to perfectly balanced shards.
- * Armor and the APIs only support ACD portion of the ACID model. Isolation which guarantees multiple transactions are handled in a deterministic must be implemented in user, which often requires some form of distributed locking.
+ * Armor and the APIs only support ACD portion of the ACID model. Isolation which guarantees multiple transactions are handled in a deterministic manner must be implemented by the user, which often requires some form of distributed locking.
  * Since Armor is entity based where one entity has one to many rows. There is no way to update just a portion of an entity. Users are responsible that each update contains the full state of the entity. 
 
 
