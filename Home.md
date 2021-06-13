@@ -86,19 +86,19 @@ Armor is just a library where our goal is to provide simple APIs to build tables
 
 ## **Supports time series**
 
-When we designed and built armor, we also tackled the lack of time-series capabilities in other solutions. This means you can take advantage of the simple deployment model of Armor to integrate with Presto in a time-series based manner. This might be a good choice if you want to store your data like Druid or Pinot but without the hassle and difficulty of deploying and integrating such technologies with Presto. The Armor API provides simple ways to dynamically create time based tables at various time intervals even down to the minute level. Because its all calendar based it can handle leap years, daylight savings, etc with no problems. Also the Presto-Armor connector is fully aware of the time-series layout of Armor and applies this information when deciding which armor files to download and load.
+When we designed and built armor, we also tackled the lack of time-series capabilities in other solutions. This means you can take advantage of the simple deployment model of Armor to integrate with Presto in a time-series based manner. This might be a good choice if you want to store your data like Druid or Pinot but without the hassle and difficulty of deploying and integrating such technologies with Presto. The Armor API provides simple ways to dynamically create time based tables at various time intervals even down to the minute level. Because it's all calendar based it can handle leap years, daylight savings, etc with no problems. Also the Presto-Armor connector is fully aware of the time-series layout of Armor and applies this information when deciding which armor files to download and load.
 
 ![Time series deployment](https://github.com/rapid7/armor/blob/master/timeseries.png)
 
 ## **No diffing, more natural way to update entities**
 
-We tailored our API in a similar simple fashion to Hibernate. It is very domain driven and easy for the user to understand. Underneath the covers, we designed the file format to take advantage of the entity/domain driven process we were running in. You can check it out [here](https://github.com/rapid7/armor/wiki/Armor-Format-Specification). But to give a short summary read below. 
+We modelled our API so it hs the simplicity of ORM libraries like Hibernate. It is very domain driven and easy for the user to understand. Underneath the covers, we designed the file format to take advantage of the entity/domain driven process we were running in. You can check it out [here](https://github.com/rapid7/armor/wiki/Armor-Format-Specification). But to give a short summary read below. 
 
 > The Armor file format maintains an entity index that tracks what portion of the file belongs to which entity. Since all of an entity's data is stored in a contiguous region. Each new version of the entity can simply be appended to the end file. The previous version can be marked for deletion. This avoid shuffling and makes it easy and fast to compact the soft deleted regions in one pass.
 
 ## **Low Cost and easy to quantify**
 
-No metastore and no clusters allows us to tune and optimize for cost more efficiently. Instead of having to run 100 instances of say 20 clusters we could perhaps do to the same level of ingestion for 10 instances or 20 containers. It is much easier to extract more power in this way than the master/worker cluster model. 
+No metastore and no clusters allows us to tune and optimize for cost more efficiently. Instead of having to run 100 instances of say 20 clusters we could perhaps for the same level of ingestion for 10 instances or 20 containers. It is much easier to extract more power in this way than the master/worker cluster model. 
 
 # How is Armor broken down
 
