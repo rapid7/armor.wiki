@@ -68,7 +68,7 @@ Due to the clustered nature of running Hadoop, you often pay a premium since you
 
 ## **Simple architecture leads to simple deployment**
 
-All you need to build Armor tables is to know Java and use the library. There is no dependence on frameworks, technologies or other libraries. Building a pipeline to start and building armor tables is super simple. You can have a single thread or process build and update a portion of an armor table in safe consistent fashion. This gives you the ability to run many java based microservices on host machines, VMs or containers that write to many different tables or a single table. 
+All you need to build Armor tables is to know Java and use the library. There is no dependence on frameworks, technologies or other libraries. Building a pipeline to start and build armor tables is super simple. You can have a single thread or process build and update a portion of an armor table in safe consistent fashion. This gives you the ability to run many java based microservices on host machines, VMs or containers that write to many different tables or a single table. 
 
 On top of that, there is no metastore required to pre-define what you'll be building. Rather the table definitions are based off what you build. This includes time based tables, columns, and schemas that you had to define before you started writing.
 
@@ -77,6 +77,8 @@ Finally Armor tables can reside on simple to use file-systems like S3 and standa
 Below is a potential deployment model given using either standard VMs or containers. In this scenario you only need Java to run on a host. Also notice the hive/mysql requirement is removed.
 
 ![Simple deployment model with Armor](https://github.com/rapid7/armor/blob/master/new-deployment.png)
+
+Parquet on the other hand requires a schema..
 
 ## **Low learning curve**
 
