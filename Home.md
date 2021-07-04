@@ -97,7 +97,7 @@ When we designed and built armor, we also tackled the lack of time-series capabi
 
 ## **No diffing, more natural way to update entities**
 
-We modelled our API so it has the simplicity of ORM libraries like Hibernate. It is very domain driven and easy for the user to understand. Underneath the covers, we designed the file format to take advantage of the entity/domain driven process we were running in. You can check it out [here](https://github.com/rapid7/armor/wiki/Armor-Format-Specification). But to give a short summary read below. 
+We modelled our API so it has the simplicity of ORM libraries like Hibernate. It is very domain driven and easy for the user to understand. Underneath the covers, we designed the file format to take advantage of the entity/domain driven process we were running in. You can check it out [here](https://github.com/rapid7/armor/wiki/Armor-Format-Specification-V1). But to give a short summary read below. 
 
 > The Armor file format maintains an entity index that tracks what portion of the file belongs to which entity. Since all of an entity's data is stored in a contiguous region, each new version of the entity can simply be appended to the end file. The previous version can be marked for deletion. This avoid shuffling and makes it easy and fast to compact and remove the soft deleted regions in one pass.
 
