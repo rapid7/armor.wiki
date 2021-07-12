@@ -1,6 +1,6 @@
 * [Home](https://github.com/rapid7/armor/wiki)
    * [Terminology](https://github.com/rapid7/armor/wiki/Terminology)
-* [Armor File Format](https://github.com/rapid7/armor/wiki/Armor-Format-Specification)
+* [Armor File Format](https://github.com/rapid7/armor/wiki/Armor-Format-Specification-V1)
 * [Armor Conventions](https://github.com/rapid7/armor/wiki/Armor-Conventions)
 * [Reading Armor Files Locally](https://github.com/rapid7/armor/wiki/How-to-read-Armor-Files)
 * [Writing Armor Files](https://github.com/rapid7/armor/wiki/Lets-start-writing-Armor-Files)
