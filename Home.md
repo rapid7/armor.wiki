@@ -2,7 +2,7 @@ Welcome to the armor wiki!
 
 # What is Armor
 
-The Armor library defines a columnar storage file format, similar to Parquet and ORC in terms of columnar but different in that it is entity/domain driven. The library provides ways to read and write armor files easily. Armor tables are optimized to be read by Presto but can be read via our java library as well.
+The Armor library defines a columnar storage file format, similar to Parquet and ORC in terms of columnar but different in that it is entity/domain driven. It is meant as an alternative for building columnar files to be read by Presto over S3. It also provides a low cost way to deploy time-series style tables over S3. Our main goal here was eliminate the requirement for deploying additional infrastructure whether it be a database, cluster, etc in order to implement the two previous features. Within the library you'll find ways to read and write Armor files easily.
 
 # Why Armor? What problems are we trying to solve.
 
