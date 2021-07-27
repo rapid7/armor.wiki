@@ -22,7 +22,7 @@ for (MyBusinessObject mbo : mybusinessObjects) {
    entitiesToWrite.add(entity);
 }
 aw.write(tenant, "target_tablename", Interval.SINGLE, Instant.now(), entitiesToWrite);
-aw.commit(tenant, "target_tablename");
+aw.commit();
 aw.close();
 ```
 
