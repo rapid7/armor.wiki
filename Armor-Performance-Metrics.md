@@ -8,7 +8,7 @@ Our first set of write benchmarks are focused on burst writing at various levels
 * 840K json messages on s3
 * Each msg is converted into an Armor entity object of 1 or more rows of 3 columns.
 * Writes are done in at most 1K batches.
-* There are 5 r5.4xlarge ec2 instances with 16 threads allocated for ingestion each.
+* There are 5 r5a.4xlarge ec2 instances with 16 threads allocated for ingestion each.
 * The targeted table is 51 million row table of 3 string columns all of similar length (approximately 20 bytes).
 * Queues are defined in dynamodb.
 
