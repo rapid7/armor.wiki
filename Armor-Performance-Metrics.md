@@ -7,6 +7,7 @@ Our write benchmarks are focused on burst writing at various different locking. 
 * Writes are done in at most 1K batches.
 * There are 5 r5.4xlarge ec2 instances with 16 threads allocated for ingestion each.
 * The targeted table is 51 million row table of 3 string columns all of similar length (approximately 20 bytes).
+* Queues are defined in dynamodb.
 
 ## Test 1 (Lock on a table)
 
