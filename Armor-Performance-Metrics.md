@@ -35,3 +35,42 @@ We altered the test run to begin group and locking at the shard level. Thus for 
 These metrics look to see how a steady stream of real word data flowing across many tenants will performs.
 
 WIP.
+
+# Read performance metrics
+
+## 1 billion table query read test
+
+These tests below we ran hooked up Armor to presto and started to execute and run queries to not only test individual query performance but also concurrent queries. Below are the results.
+
+```
+select avg(compliance)
+FROM (
+    select assetid, (passing/total) as compliance FROM (
+        select assetid, SUM(CASE result WHEN 'P' THEN 1.0 WHEN 'F' THEN 0.0 ELSE 0.0 END) AS passing, count(assetid) as total
+        from armor."org111222".target_tablename GROUP BY assetid )
+)
+```
+
+|Concurrent Queries|query time(seconds)|
+|------------------|-------------------|
+| 1                | 7                 |
+| 5                | 30                |
+| 10               | 55                |
+| 20               | 105               |
+
+```
+select avg(compliance) FROM (
+    select policyId, ruleId, (passing/total) as compliance FROM ( 
+        select policyId, ruleId, SUM(CASE result WHEN 'P' THEN 1.0 WHEN 'F' THEN 0.0 ELSE 0.0 END) AS passing, count(*) as total
+        from armor."org111222".target_tablename
+        GROUP BY policyId, ruleId
+    )
+)
+```
+
+|Concurrent Queries|query time(seconds)|
+|------------------|-------------------|
+| 1                | 9                 |
+| 5                | 40                |
+| 10               | 77                |
+| 20               | 156               |
