@@ -1,8 +1,8 @@
 # Write Performance Tests
 
-## Write large amount of rows in the shortest amount of time.
+Our first set of write benchmarks are focused on burst writing at various levels of locking.
 
-Our write benchmarks are focused on burst writing at various different locking. Here are our input parameters and testing procedure.
+## Write large amount of rows in the shortest amount of time.
 
 * Tables were initially empty in all tests.
 * 840K json messages on s3
