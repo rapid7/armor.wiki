@@ -1,4 +1,4 @@
-# Writer Performance Tests
+# Write Performance Tests
 
 Our write benchmarks are focused on burst writing at various different locking. Here are our input parameters and testing procedure.
 
